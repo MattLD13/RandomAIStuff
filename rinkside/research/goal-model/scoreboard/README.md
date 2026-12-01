@@ -1,51 +1,51 @@
 # Prospective scoreboard
 
-Frozen models scored only on games played on or after **2026-11-11** (frozen 2026-11-10 21:10 UTC). Updated 2026-11-23 22:56 UTC.
+Frozen models scored only on games played on or after **2026-11-11** (frozen 2026-11-10 21:10 UTC). Updated 2026-12-01 00:23 UTC.
 
 **Verdict date: 2027-04-16** (end of the 2026-27 regular season). Weekly numbers before then are progress reports, not results: looking every week and stopping when it looks good would be fooling ourselves.
 
-## Shot model: 85 games, 6994 shots, 520 goals
+## Shot model: 137 games, 11134 shots, 802 goals
 
 | Model | Log loss | AUC | Predicted goals |
 |---|---|---|---|
-| sgp | 0.22659 | 0.784 | 488 |
-| sgp_monthly | 0.22663 | 0.783 | 486 |
-| standard | 0.22873 | 0.776 | 488 |
-| sgp_no_change | 0.22898 | 0.775 | 489 |
-| moneypuck | 0.22909 | 0.773 | 500 |
-| rinkside | 0.24020 | 0.741 | 486 |
+| sgp_monthly | 0.21970 | 0.789 | 772 |
+| sgp | 0.21974 | 0.789 | 776 |
+| standard | 0.22161 | 0.782 | 771 |
+| sgp_no_change | 0.22185 | 0.781 | 775 |
+| moneypuck | 0.22266 | 0.777 | 782 |
+| rinkside | 0.23254 | 0.749 | 773 |
 
 SGP vs each model (log loss x 10,000, + = SGP better, 95% game-level bootstrap):
 
 | vs | Gain | 95% interval | Resamples SGP better |
 |---|---|---|---|
-| sgp_no_change | +23.8 | +5.0 to +40.0 | 99% |
-| standard | +21.4 | -1.7 to +43.0 | 97% |
-| sgp_monthly | +0.3 | -5.6 to +6.2 | 55% |
-| rinkside | +136.0 | +94.4 to +178.2 | 100% |
-| moneypuck | +25.0 | -8.2 to +57.3 | 92% |
+| sgp_no_change | +21.1 | +7.9 to +34.2 | 100% |
+| standard | +18.7 | +2.4 to +35.4 | 99% |
+| sgp_monthly | -0.4 | -4.8 to +4.0 | 44% |
+| rinkside | +128.0 | +97.1 to +158.7 | 100% |
+| moneypuck | +29.2 | +3.9 to +54.5 | 99% |
 
-Excluding the 41 shots MoneyPuck marks with 0 s defender time on ice (a stoppage artifact that leaks the result): SGP vs MoneyPuck +38.6 (+7.8 to +68.7). Indicative only, since that field is related to the outcome.
+Excluding the 64 shots MoneyPuck marks with 0 s defender time on ice (a stoppage artifact that leaks the result): SGP vs MoneyPuck +41.9 (+20.0 to +64.5). Indicative only, since that field is related to the outcome.
 
 By strength (log loss):
 
 | | Shots | sgp | sgp_no_change | standard | sgp_monthly | rinkside | moneypuck |
 |---|---|---|---|---|---|---|---|
-| 5v5 | 5514 | 0.20903 | 0.21220 | 0.21174 | 0.20888 | 0.22304 | 0.21217 |
-| other strengths | 1480 | 0.29202 | 0.29148 | 0.29203 | 0.29276 | 0.30413 | 0.29214 |
+| 5v5 | 8817 | 0.20329 | 0.20624 | 0.20575 | 0.20318 | 0.21694 | 0.20717 |
+| other strengths | 2317 | 0.28233 | 0.28125 | 0.28199 | 0.28256 | 0.29191 | 0.28164 |
 
 MoneyPuck's xG is known to use outcome-related fields on some shots (e.g. power-play goals); compare at 5v5 for the cleanest read.
-Coverage: MoneyPuck 99.2% of shots; our inputs: shift data 100.0%, handedness 100.0%, shot speed 96.3%.
+Coverage: MoneyPuck 98.6% of shots; our inputs: shift data 100.0%, handedness 100.0%, shot speed 96.2%.
 
-Goalie goals-against error (RMSE, 15 goalies with 150+ shots): sgp 2.11, sgp_no_change 2.17, standard 2.18, sgp_monthly 2.19, rinkside 2.03, moneypuck 2.30
+Goalie goals-against error (RMSE, 38 goalies with 150+ shots): sgp 3.32, sgp_no_change 3.31, standard 3.33, sgp_monthly 3.32, rinkside 3.48, moneypuck 3.31
 
 ## Chances tonight
 
 | Target | Team-games | RMSE model | RMSE matchup avg | RMSE league avg |
 |---|---|---|---|---|
-| y_xgf | 170 | 0.766 | 0.786 | 0.837 |
-| y_ff | 170 | 7.532 | 7.682 | 8.617 |
-| y_hd | 170 | 4.483 | 4.548 | 4.642 |
-| y_gf | 170 | 1.683 | 1.697 | 1.695 |
+| y_xgf | 276 | 0.756 | 0.772 | 0.824 |
+| y_ff | 276 | 7.396 | 7.494 | 8.393 |
+| y_hd | 276 | 4.362 | 4.421 | 4.547 |
+| y_gf | 276 | 1.590 | 1.610 | 1.611 |
 
 Early weeks are noisy: wait for the intervals to settle before reading much into them.

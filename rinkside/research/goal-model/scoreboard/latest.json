@@ -1,187 +1,187 @@
 {
- "updated": "2026-11-23 22:56 UTC",
+ "updated": "2026-12-01 00:23 UTC",
  "cutoff": "2026-11-11",
  "frozen": "2026-11-10 21:10 UTC",
  "shots": {
-  "games": 85,
-  "shots": 6994,
-  "goals": 520,
-  "moneypuck_coverage": 0.9915
+  "games": 137,
+  "shots": 11134,
+  "goals": 802,
+  "moneypuck_coverage": 0.9856
  },
  "input_coverage": {
   "shift_data": 1.0,
   "handedness": 1.0,
-  "shot_speed": 0.9629
+  "shot_speed": 0.9625
  },
  "by_strength": {
   "5v5": {
-   "sgp": 0.20903,
-   "sgp_no_change": 0.2122,
-   "standard": 0.21174,
-   "sgp_monthly": 0.20888,
-   "rinkside": 0.22304,
-   "moneypuck": 0.21217,
-   "shots": 5514
+   "sgp": 0.20329,
+   "sgp_no_change": 0.20624,
+   "standard": 0.20575,
+   "sgp_monthly": 0.20318,
+   "rinkside": 0.21694,
+   "moneypuck": 0.20717,
+   "shots": 8817
   },
   "other strengths": {
-   "sgp": 0.29202,
-   "sgp_no_change": 0.29148,
-   "standard": 0.29203,
-   "sgp_monthly": 0.29276,
-   "rinkside": 0.30413,
-   "moneypuck": 0.29214,
-   "shots": 1480
+   "sgp": 0.28233,
+   "sgp_no_change": 0.28125,
+   "standard": 0.28199,
+   "sgp_monthly": 0.28256,
+   "rinkside": 0.29191,
+   "moneypuck": 0.28164,
+   "shots": 2317
   }
  },
  "models": {
   "sgp": {
-   "logloss": 0.22659,
-   "auc": 0.7837,
-   "brier": 0.06245,
-   "predicted": 487.6
+   "logloss": 0.21974,
+   "auc": 0.7888,
+   "brier": 0.0604,
+   "predicted": 776.3
   },
   "sgp_no_change": {
-   "logloss": 0.22898,
-   "auc": 0.7751,
-   "brier": 0.06291,
-   "predicted": 488.6
+   "logloss": 0.22185,
+   "auc": 0.7814,
+   "brier": 0.06083,
+   "predicted": 775.0
   },
   "standard": {
-   "logloss": 0.22873,
-   "auc": 0.7765,
-   "brier": 0.06287,
-   "predicted": 488.5
+   "logloss": 0.22161,
+   "auc": 0.7823,
+   "brier": 0.06073,
+   "predicted": 770.9
   },
   "sgp_monthly": {
-   "logloss": 0.22663,
-   "auc": 0.7834,
-   "brier": 0.06245,
-   "predicted": 485.7
+   "logloss": 0.2197,
+   "auc": 0.789,
+   "brier": 0.0604,
+   "predicted": 772.1
   },
   "rinkside": {
-   "logloss": 0.2402,
-   "auc": 0.741,
-   "brier": 0.0654,
-   "predicted": 485.5
+   "logloss": 0.23254,
+   "auc": 0.7494,
+   "brier": 0.06319,
+   "predicted": 773.3
   },
   "moneypuck": {
-   "logloss": 0.22909,
-   "auc": 0.7735,
-   "brier": 0.06274,
-   "predicted": 500.0
+   "logloss": 0.22266,
+   "auc": 0.7773,
+   "brier": 0.06074,
+   "predicted": 782.3
   }
  },
  "sgp_vs": {
   "sgp_no_change": {
-   "gain_x1e4": 23.81,
-   "lo": 5.0,
-   "hi": 39.99,
-   "share_better": 0.994
+   "gain_x1e4": 21.13,
+   "lo": 7.91,
+   "hi": 34.2,
+   "share_better": 1.0
   },
   "standard": {
-   "gain_x1e4": 21.41,
-   "lo": -1.7,
-   "hi": 42.98,
-   "share_better": 0.9665
+   "gain_x1e4": 18.72,
+   "lo": 2.41,
+   "hi": 35.38,
+   "share_better": 0.987
   },
   "sgp_monthly": {
-   "gain_x1e4": 0.31,
-   "lo": -5.59,
-   "hi": 6.23,
-   "share_better": 0.55
+   "gain_x1e4": -0.44,
+   "lo": -4.77,
+   "hi": 4.05,
+   "share_better": 0.4375
   },
   "rinkside": {
-   "gain_x1e4": 136.02,
-   "lo": 94.4,
-   "hi": 178.16,
+   "gain_x1e4": 127.99,
+   "lo": 97.14,
+   "hi": 158.66,
    "share_better": 1.0
   },
   "moneypuck": {
-   "gain_x1e4": 24.96,
-   "lo": -8.16,
-   "hi": 57.29,
-   "share_better": 0.9205
+   "gain_x1e4": 29.25,
+   "lo": 3.87,
+   "hi": 54.45,
+   "share_better": 0.987
   }
  },
  "sgp_vs_moneypuck_excl_toi0": {
-  "gain_x1e4": 38.64,
-  "lo": 7.82,
-  "hi": 68.73,
-  "share_better": 0.9935,
-  "excluded_shots": 41
+  "gain_x1e4": 41.94,
+  "lo": 20.03,
+  "hi": 64.54,
+  "share_better": 1.0,
+  "excluded_shots": 64
  },
  "goalies_150plus": {
-  "sgp": 2.11,
-  "sgp_no_change": 2.166,
-  "standard": 2.181,
-  "sgp_monthly": 2.188,
-  "rinkside": 2.03,
-  "moneypuck": 2.297,
-  "goalies": 15
+  "sgp": 3.319,
+  "sgp_no_change": 3.31,
+  "standard": 3.335,
+  "sgp_monthly": 3.319,
+  "rinkside": 3.48,
+  "moneypuck": 3.309,
+  "goalies": 38
  },
  "chances": {
   "y_xgf": {
-   "team_games": 170,
-   "rmse_model": 0.7658,
-   "rmse_matchup": 0.786,
-   "rmse_league_avg": 0.8372,
+   "team_games": 276,
+   "rmse_model": 0.7563,
+   "rmse_matchup": 0.7719,
+   "rmse_league_avg": 0.8243,
    "mse_gain_vs_matchup": [
-    0.0313,
-    -0.0118,
-    0.0788
+    0.0239,
+    -0.0072,
+    0.0556
    ],
    "mse_gain_vs_league_avg": [
-    0.1144,
-    0.019,
-    0.2266
+    0.1075,
+    0.0407,
+    0.1856
    ]
   },
   "y_ff": {
-   "team_games": 170,
-   "rmse_model": 7.5323,
-   "rmse_matchup": 7.6824,
-   "rmse_league_avg": 8.6169,
+   "team_games": 276,
+   "rmse_model": 7.3955,
+   "rmse_matchup": 7.4943,
+   "rmse_league_avg": 8.3932,
    "mse_gain_vs_matchup": [
-    2.2826,
-    -0.604,
-    5.2019
+    1.4705,
+    -0.7997,
+    3.8747
    ],
    "mse_gain_vs_league_avg": [
-    17.5144,
-    6.8039,
-    29.4886
+    15.7516,
+    8.5521,
+    23.848
    ]
   },
   "y_hd": {
-   "team_games": 170,
-   "rmse_model": 4.4826,
-   "rmse_matchup": 4.5475,
-   "rmse_league_avg": 4.6421,
+   "team_games": 276,
+   "rmse_model": 4.3623,
+   "rmse_matchup": 4.4211,
+   "rmse_league_avg": 4.5471,
    "mse_gain_vs_matchup": [
-    0.5857,
-    -0.4983,
-    1.7217
+    0.517,
+    -0.2343,
+    1.2822
    ],
    "mse_gain_vs_league_avg": [
-    1.4553,
-    -0.7873,
-    3.6762
+    1.6463,
+    0.1887,
+    3.2532
    ]
   },
   "y_gf": {
-   "team_games": 170,
-   "rmse_model": 1.6832,
-   "rmse_matchup": 1.6967,
-   "rmse_league_avg": 1.6946,
+   "team_games": 276,
+   "rmse_model": 1.5902,
+   "rmse_matchup": 1.6104,
+   "rmse_league_avg": 1.6106,
    "mse_gain_vs_matchup": [
-    0.0456,
-    -0.0763,
-    0.1587
+    0.0647,
+    -0.0233,
+    0.1468
    ],
    "mse_gain_vs_league_avg": [
-    0.0387,
-    -0.1052,
-    0.1814
+    0.0654,
+    -0.0409,
+    0.1746
    ]
   }
  }
