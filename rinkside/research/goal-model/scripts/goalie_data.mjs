@@ -7,8 +7,14 @@ async function get(u) { for (let a = 0; a < 8; a++) { const r = await fetch(u).c
 const seasons = prev.seasons;
 for (let y = 2010; y <= LAST; y++) {
   if (seasons[y]?.length) continue;   // completed seasons never change
-  const j = await get(`https://api.nhle.com/stats/rest/en/goalie/savesByStrength?limit=-1&cayenneExp=seasonId=${y}${y + 1}%20and%20gameTypeId=2`);
-  seasons[y] = (j?.data || []).map((g) => [g.playerId, g.gamesPlayed, g.gamesStarted, g.shotsAgainst, g.goalsAgainst, g.evShotsAgainst, g.evGoalsAgainst, g.ppShotsAgainst, g.ppGoalsAgainst]);
+  // the stats API takes only nhl.com-shaped queries (see rinkside/scripts/nhl-stats.mjs): season range, id sort, pages of 100
+  const s = `${y}${y + 1}`, rows = [];
+  for (let start = 0; ; start += 100) {
+    const j = await get(`https://api.nhle.com/stats/rest/en/goalie/savesByStrength?isAggregate=false&isGame=false&sort=${encodeURIComponent('[{"property":"playerId","direction":"ASC"}]')}&start=${start}&limit=100&cayenneExp=${encodeURIComponent(`gameTypeId=2 and seasonId<=${s} and seasonId>=${s}`)}`);
+    rows.push(...(j?.data || []));
+    if ((j?.data?.length ?? 0) < 100 || rows.length >= (j.total ?? 0)) break;
+  }
+  seasons[y] = rows.map((g) => [g.playerId, g.gamesPlayed, g.gamesStarted, g.shotsAgainst, g.goalsAgainst, g.evShotsAgainst, g.evGoalsAgainst, g.ppShotsAgainst, g.ppGoalsAgainst]);
   console.log(y, seasons[y].length);
 }
 const pairs = readFileSync('gedge_pairs.csv', 'utf8').trim().split('\n').slice(1).map((l) => l.split(',').map(Number));

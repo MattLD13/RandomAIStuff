@@ -5,24 +5,25 @@
 // Percentiles compare forwards with forwards and defensemen with defensemen (minimum games
 // played), so a 90% EV Offense means better than 90% of qualified NHL players at that position.
 import { xg as xgOf, danger, isDump } from './chances.mjs';
+import { seasonReport } from './nhl-stats.mjs';
 
-const STATS = 'https://api.nhle.com/stats/rest/en';
 const REPORTS = ['summary', 'timeonice', 'percentages', 'penalties', 'realtime', 'powerplay', 'penaltykill', 'scoringRates', 'goalsForAgainst', 'faceoffpercentages', 'summaryshooting'];
+
+// A missing report leaves player cards thinner but shouldn't stop the build: say so in the log and go on.
+const orEmpty = (what) => (err) => { console.warn(`warning: ${what} not loaded: ${err.message}`); return []; };
 
 // Every report for every skater in one season, merged by player id.
 export async function loadSkaters(get, season) {
   const out = {};
   await Promise.all(REPORTS.map(async (r) => {
-    const q = encodeURIComponent(`seasonId=${season} and gameTypeId=2`);
-    const d = await get(`${STATS}/skater/${r}?limit=-1&cayenneExp=${q}`).catch(() => ({ data: [] }));
-    for (const row of d.data || []) Object.assign((out[row.playerId] ??= {}), row);
+    const rows = await seasonReport(get, `skater/${r}`, season, 'playerId').catch(orEmpty(`skater/${r}`));
+    for (const row of rows) Object.assign((out[row.playerId] ??= {}), row);
   }));
   return out;
 }
 export async function loadGoalies(get, season) {
-  const q = encodeURIComponent(`seasonId=${season} and gameTypeId=2`);
-  const d = await get(`${STATS}/goalie/summary?limit=-1&cayenneExp=${q}`).catch(() => ({ data: [] }));
-  return Object.fromEntries((d.data || []).map((g) => [g.playerId, g]));
+  const rows = await seasonReport(get, 'goalie/summary', season, 'playerId').catch(orEmpty('goalie/summary'));
+  return Object.fromEntries(rows.map((g) => [g.playerId, g]));
 }
 
 // Individual xG for shooters and xG faced for goalies, from cached play-by-play.

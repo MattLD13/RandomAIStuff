@@ -8,6 +8,7 @@ import * as chances from './chances.mjs';
 import * as players from './players.mjs';
 import * as odds from './odds.mjs';
 import * as war from './war.mjs';
+import { seasonReport } from './nhl-stats.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(await readFile(join(ROOT, 'config.json'), 'utf8'));
@@ -89,9 +90,7 @@ const schedules = Object.fromEntries(
     abbrevs.map(async (a) => [a, (await get(`${WEB}/club-schedule-season/${a}/${season}`)).games]),
   ),
 );
-const summary = (
-  await get(`${STATS}/team/summary?cayenneExp=${encodeURIComponent(`seasonId=${season} and gameTypeId=2`)}`)
-).data;
+const summary = await seasonReport(get, 'team/summary', season, 'teamId');
 
 const now = new Date();
 const rec = (w, l, o) => `${w}-${l}-${o}`;
