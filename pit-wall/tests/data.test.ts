@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { circuitSlug, realRules } from '../src/engine/regs';
 import { load, raceIds } from './helpers';
 
 describe('race bundles', () => {
@@ -27,7 +28,7 @@ describe('race bundles', () => {
   }
 
   it('repairs Lawson in Las Vegas (missing lap 1 put him in the lead)', () => {
-    const b = load('las-vegas');
+    const b = load('2026-21-las-vegas');
     const law = b.drivers.find((d) => d.code === 'LAW')!;
     expect(b.laps[law.number].t[0]).toBeGreaterThan(200);
     expect(b.laps[law.number].filled[0]).toBe(true);
@@ -36,7 +37,7 @@ describe('race bundles', () => {
   });
 
   it('uses real driver codes (CAM is Rafael Camara, Haas #51, in Vegas)', () => {
-    const b = load('las-vegas');
+    const b = load('2026-21-las-vegas');
     const cam = b.drivers.find((d) => d.number === 51)!;
     expect(cam.code).toBe('CAM');
     expect(cam.name).toContain('Camara');
@@ -44,7 +45,8 @@ describe('race bundles', () => {
   });
 
   it('marks the Vegas safety car and the Qatar set limit', () => {
-    expect(load('las-vegas').status.slice(18, 25).every((s) => s === 'SC')).toBe(true);
-    expect(load('lusail').track.maxLapsPerSet).toBe(27);
+    expect(load('2026-21-las-vegas').status.slice(18, 25).every((s) => s === 'SC')).toBe(true);
+    const b = load('2026-22-lusail');
+    expect(realRules(b.year, circuitSlug(b.circuit)).maxLapsPerSet).toBe(27);
   });
 });

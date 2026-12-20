@@ -7,6 +7,8 @@ import { CarPanel, compoundsFor, type CarPending } from './CarPanel';
 import { DegChart, LapChart } from './Charts';
 import { DecisionPanel } from './Decision';
 import { Radio } from './Radio';
+import { DrillBrief } from './Career';
+import { LAP_MS, LAP_MS_NO_CALLS, TIMEOUTS, TIMEOUT_MS } from '../career';
 import { Tower } from './Tower';
 
 type Tab = 'wall' | 'strategy' | 'charts' | 'radio';
@@ -53,6 +55,29 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
         : null
     : null;
 
+  // The drill clock: each lap in the decision window runs on a shot clock; timeouts stop it.
+  const [started, setStarted] = useState(() => !drill || !sess.entry || callsUsed > 0 || race.lap >= drill.startLap);
+  const clockOn = !!drill && inWindow && !race.finished && started;
+  const lapMs = callsLeft <= 0 ? LAP_MS_NO_CALLS : LAP_MS;
+  const [clock, setClock] = useState(lapMs);
+  const [timeouts, setTimeouts] = useState(TIMEOUTS);
+  const [timeoutLeft, setTimeoutLeft] = useState(0);
+  useEffect(() => setClock(lapMs), [race.lap]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (callsLeft <= 0) setClock((c) => Math.min(c, LAP_MS_NO_CALLS));
+  }, [callsLeft]);
+  const inTimeout = timeoutLeft > 0;
+  useEffect(() => {
+    if (!clockOn) return;
+    const t = setInterval(() => (inTimeout ? setTimeoutLeft((x) => Math.max(0, x - 100)) : setClock((c) => c - 100)), 100);
+    return () => clearInterval(t);
+  }, [clockOn, inTimeout]);
+  const callTimeout = useCallback(() => {
+    if (!clockOn || inTimeout || timeouts <= 0) return;
+    setTimeouts((n) => n - 1);
+    setTimeoutLeft(TIMEOUT_MS);
+  }, [clockOn, inTimeout, timeouts]);
+
   const buildCommands = useCallback((): Command[] => {
     const cmds: Command[] = [];
     for (const d of mine) {
@@ -71,6 +96,10 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
     if (race.finished) return;
     onAdvance(buildCommands());
   }, [race.finished, onAdvance, buildCommands]);
+
+  useEffect(() => {
+    if (clockOn && !inTimeout && clock <= 0) next();
+  }, [clock, clockOn, inTimeout, next]);
 
   // Autoplay: pause on anything important for us.
   useEffect(() => {
@@ -100,7 +129,8 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
       if (k === ' ') {
         e.preventDefault();
         next();
-      } else if (k === 'a') setAuto((a) => (a ? 0 : 1));
+      } else if (k === 't') callTimeout();
+      else if (k === 'a') setAuto((a) => (a ? 0 : 1));
       else if (k === 'f') setAuto((a) => (a === 4 ? 0 : 4));
       else if (k === '1' && mine[0] != null) setSelected(mine[0]);
       else if (k === '2' && mine[1] != null) setSelected(mine[1]);
@@ -120,7 +150,7 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, mine, selected, locked, ctx, race]);
+  }, [next, mine, selected, locked, ctx, race, callTimeout]);
 
   const status = race.finished ? 'END' : ctx.bundle.status[race.lap] ?? 'G';
   const L = Math.min(race.N, race.lap + 1);
@@ -192,13 +222,35 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
             {inWindow ? `Calls ${Math.max(0, callsLeft)}/${drill.maxCalls} · window to lap ${windowEnd(drill)}` : 'AI running to the flag'}
           </div>
         )}
+        {clockOn && (
+          <div className={`shotclock ${clock < 3500 && !inTimeout ? 'urgent' : ''}`} title="Shot clock: the lap runs when it hits zero">
+            <div className="track">
+              <div className="fill" style={{ width: `${Math.max(0, (inTimeout ? timeoutLeft / TIMEOUT_MS : clock / lapMs) * 100)}%` }} />
+            </div>
+            <span className="secs">{inTimeout ? `TO ${Math.ceil(timeoutLeft / 1000)}` : Math.max(0, Math.ceil(clock / 1000))}</span>
+            {inTimeout ? (
+              <button className="ghost small" onClick={() => setTimeoutLeft(0)}>
+                Resume
+              </button>
+            ) : (
+              <button className="ghost small" onClick={callTimeout} disabled={timeouts <= 0} title="Timeout (T): stops the clock for 30 s">
+                Timeout {'●'.repeat(timeouts)}
+                {'○'.repeat(TIMEOUTS - timeouts)}
+              </button>
+            )}
+          </div>
+        )}
         <div className="controls">
-          <button className={`ghost ${auto === 1 ? 'on' : ''}`} onClick={() => setAuto((a) => (a === 1 ? 0 : 1))} title="Autoplay (A)">
-            {auto === 1 ? '❚❚' : '▶'}
-          </button>
-          <button className={`ghost ${auto === 4 ? 'on' : ''}`} onClick={() => setAuto((a) => (a === 4 ? 0 : 4))} title="Fast (F)">
-            ⏩
-          </button>
+          {!clockOn && (
+            <>
+              <button className={`ghost ${auto === 1 ? 'on' : ''}`} onClick={() => setAuto((a) => (a === 1 ? 0 : 1))} title="Autoplay (A)">
+                {auto === 1 ? '❚❚' : '▶'}
+              </button>
+              <button className={`ghost ${auto === 4 ? 'on' : ''}`} onClick={() => setAuto((a) => (a === 4 ? 0 : 4))} title="Fast (F)">
+                ⏩
+              </button>
+            </>
+          )}
           <button className="primary" onClick={next} disabled={race.finished} title="Next lap (Space)">
             {pendingCalls ? `Next lap · ${pendingCalls} call${pendingCalls > 1 ? 's' : ''}` : 'Next lap'}
           </button>
@@ -253,6 +305,17 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
         ))}
       </nav>}
 
+      {drill && sess.entry && !started && (
+        <DrillBrief
+          entry={sess.entry}
+          drivers={mine.map((d) => race.cars[d].code).join(' / ')}
+          onGo={() => {
+            setStarted(true);
+            setClock(LAP_MS);
+          }}
+          onExit={onExit}
+        />
+      )}
       {stack && (
         <Modal title="Double stack" onClose={() => setStack(null)}>
           <p className="small">
@@ -290,7 +353,8 @@ export function PitWall({ sess, onAdvance, onExit }: { sess: Session; onAdvance:
           <table className="dtable">
             <tbody>
               {[
-                ['Space', 'Next lap (sends queued calls)'],
+                ['Space', 'Next lap (sends queued calls; in a drill, snaps the clock)'],
+                ['T', 'Timeout in a drill (stops the clock for 30 s)'],
                 ['A / F', 'Autoplay / fast autoplay (pauses on events)'],
                 ['1 / 2', 'Select car'],
                 ['S M H I', 'Box selected car: soft, medium, hard, inter'],

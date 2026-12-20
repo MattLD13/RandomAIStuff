@@ -1,16 +1,29 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Compound } from '../data/types';
-import { scoreDrill, type Drill } from '../engine/drills';
+import type { DrillEntry } from '../data/types';
+import { scoreDrill } from '../engine/drills';
+import { starsFor } from '../engine/drillsearch';
+import type { WhatIf } from '../engine/regs';
+import { dailySeed, nextDrill, quickDrill, recordDaily, today, unlockedSeasons } from './career';
 import type { RunPlan } from '../engine/quali';
 import type { Command } from '../engine/race';
 import { newSeed } from '../engine/rng';
-import { loadContext } from './data';
+import { loadContext, loadDrills } from './data';
 import { advance, defaultStartCompounds, rebuild, type Session } from './game';
-import { deleteGame, listGames, recordDrill, saveGame, type DrillBest, type SavedGame } from './store';
+import { deleteGame, listBests, listGames, recordDrill, saveGame, type DrillBest, type SavedGame } from './store';
 import { PitWall } from './components/PitWall';
-import { DrillList, Home, QualiScreen, RacePicker, Results, raceLabel } from './components/Screens';
+import { CareerScreen, Home } from './components/Career';
+import { QualiScreen, RacePicker, Results, raceLabel } from './components/Screens';
 
-type Screen = 'home' | 'pick' | 'quali' | 'race' | 'results' | 'drills' | 'loading';
+type Screen = 'home' | 'pick' | 'quali' | 'race' | 'results' | 'career' | 'loading';
+
+export interface DrillResult {
+  best: DrillBest;
+  isNew: boolean;
+  prevStars: number;
+  score: number;
+  stars: number;
+}
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
@@ -20,14 +33,23 @@ export function App() {
   const [sess, setSess] = useState<Session | null>(null);
   const [saves, setSaves] = useState<SavedGame[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [drillResult, setDrillResult] = useState<{ best: DrillBest; isNew: boolean } | null>(null);
+  const [drillResult, setDrillResult] = useState<DrillResult | null>(null);
+  const [drills, setDrills] = useState<DrillEntry[] | null>(null);
+  const [bests, setBests] = useState<Record<string, DrillBest>>({});
 
   const refreshSaves = useCallback(() => listGames().then(setSaves), []);
+  const refreshBests = useCallback(() => listBests().then((xs) => setBests(Object.fromEntries(xs.map((x) => [x.drillId, x])))), []);
   useEffect(() => {
     refreshSaves();
-  }, [refreshSaves]);
+    refreshBests();
+    loadDrills()
+      .then(setDrills)
+      .catch((e) => setError(String(e?.message ?? e)));
+  }, [refreshSaves, refreshBests]);
+  const withEntry = (s: Session): Session => (s.save.drillId ? { ...s, entry: drills?.find((d) => d.id === s.save.drillId) } : s);
 
-  const go = (s: Session) => {
+  const go = (s0: Session) => {
+    const s = withEntry(s0);
     setSess(s);
     saveGame(s.save);
     const p = s.save.phase;
@@ -45,7 +67,7 @@ export function App() {
     }
   };
 
-  const startWeekend = (raceId: string, team: string) =>
+  const startWeekend = (raceId: string, team: string, whatIf: WhatIf[] = []) =>
     guard(async () => {
       const ctx = await loadContext(raceId);
       const save: SavedGame = {
@@ -59,22 +81,24 @@ export function App() {
         startCompounds: defaultStartCompounds(ctx.bundle, team),
         commands: [],
         lap: 0,
+        whatIf,
         updatedAt: Date.now(),
-        label: raceLabel(ctx.bundle, team),
+        label: raceLabel(ctx.bundle, team) + (whatIf.length ? ' · what-if' : ''),
       };
       go(rebuild(ctx, save));
     });
 
-  const startDrillGame = (d: Drill) =>
+  const startDrillGame = (d: DrillEntry, daily = false) =>
     guard(async () => {
       const ctx = await loadContext(d.raceId);
       setDrillResult(null);
       const save: SavedGame = {
-        key: `drill:${d.id}`,
+        key: daily ? `daily:${today()}` : `drill:${d.id}`,
         kind: 'drill',
+        daily: daily ? today() : undefined,
         raceId: d.raceId,
         team: d.team,
-        seed: newSeed(),
+        seed: daily ? dailySeed() : newSeed(),
         phase: 'race',
         qualiPlans: [],
         startCompounds: {},
@@ -83,7 +107,7 @@ export function App() {
         drillId: d.id,
         calls: 0,
         updatedAt: Date.now(),
-        label: `Drill: ${d.title}`,
+        label: `${daily ? 'Daily' : 'Drill'}: ${d.title}`,
       };
       go(rebuild(ctx, save));
     });
@@ -115,7 +139,12 @@ export function App() {
     if (next.race!.finished) {
       if (next.drill) {
         const sc = scoreDrill(next.ctx.bundle, next.race!, next.drill.team);
-        recordDrill(next.drill.id, sc).then(setDrillResult);
+        const stars = next.entry ? starsFor(sc.score, next.entry.targets.stars) : 0;
+        if (next.save.daily) recordDaily(stars, next.save.daily);
+        recordDrill(next.drill.id, { ...sc, stars }).then((r) => {
+          setDrillResult({ ...r, score: sc.score, stars });
+          refreshBests();
+        });
       }
       setTimeout(() => setScreen('results'), 900);
     }
@@ -125,6 +154,17 @@ export function App() {
     setScreen('home');
     refreshSaves();
   };
+  const open = drills ? unlockedSeasons(drills, bests) : new Set<number>();
+  const quick = () => {
+    const d = drills && quickDrill(drills, bests, open);
+    if (d) startDrillGame(d);
+  };
+  const retry = () => {
+    if (!sess) return;
+    if (sess.entry) startDrillGame(sess.entry, !!sess.save.daily);
+    else startWeekend(sess.save.raceId, sess.save.team, sess.save.whatIf ?? []);
+  };
+  const nextOne = sess?.entry && drills && !sess.save.daily ? nextDrill(drills, sess.entry.id, open) : null;
 
   return (
     <div className="app">
@@ -136,15 +176,19 @@ export function App() {
       {screen === 'home' && (
         <Home
           saves={saves}
-          onNew={() => setScreen('pick')}
-          onDrills={() => setScreen('drills')}
+          drills={drills}
+          bests={bests}
+          onDaily={(d) => startDrillGame(d, true)}
+          onCareer={() => setScreen('career')}
+          onQuick={quick}
+          onWeekend={() => setScreen('pick')}
           onResume={resume}
           onDelete={(s) => deleteGame(s.key).then(refreshSaves)}
         />
       )}
       {screen === 'loading' && <div className="loading">Loading race data…</div>}
       {screen === 'pick' && <RacePicker onPick={startWeekend} onBack={home} />}
-      {screen === 'drills' && <DrillList onPlay={startDrillGame} onBack={home} />}
+      {screen === 'career' && drills && <CareerScreen drills={drills} bests={bests} onPlay={(d) => startDrillGame(d)} onBack={home} />}
       {screen === 'quali' && sess?.quali && <QualiScreen sess={sess} onRun={runQuali} onDone={toGrid} onExit={home} />}
       {screen === 'race' && sess?.race && <PitWall sess={sess} onAdvance={onAdvance} onExit={home} />}
       {screen === 'results' && sess?.race?.finished && (
@@ -152,7 +196,8 @@ export function App() {
           sess={sess}
           onHome={home}
           drillResult={drillResult}
-          onRetry={sess.drill ? () => startDrillGame(sess.drill!) : () => startWeekend(sess.save.raceId, sess.save.team)}
+          onRetry={retry}
+          onNext={nextOne ? () => startDrillGame(nextOne) : null}
         />
       )}
     </div>

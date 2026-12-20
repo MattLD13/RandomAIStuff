@@ -4,7 +4,8 @@ import type { RaceContext } from './context';
 import { IN_SHARE, WEAR_SCALE } from './context';
 import { MODE_DELTA, ageTyre, compoundModel, freshTyre, lapsToCliff, modelLap, pitLossFactor, type TyreState } from './model';
 import type { CarState, RaceState } from './race';
-import { COMPOUND_PENALTY, bestSet, compoundRuleMet, setsRemaining } from './rules';
+import { RULE_PENALTY, ruleProblems } from './regs';
+import { bestSet, setsRemaining } from './rules';
 
 // The decision panel's numbers: where a car rejoins if it boxes now, projected race time for
 // staying out, one stop and two stops (with the best lap windows), undercut and overcut deltas
@@ -87,7 +88,7 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
   // Only this lap's status is known: a stop now under the SC/VSC is cheap; later stops assume green.
   const nowStatus = b.status[L0 - 1] ?? 'G';
   const lossAt = (k: number) => (k === L0 ? loss * pitLossFactor(nowStatus) : loss);
-  const limit = b.track.maxLapsPerSet;
+  const limit = s.rules.maxLapsPerSet;
   const comps = DRY.filter((c) => bestSet(car.inv, c));
   const ageOf = (c: Compound) => bestSet(car.inv, c)?.age ?? 0;
 
@@ -99,10 +100,11 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
     ty = ageTyre(b.model, ty, pace, 1);
   }
   const curTo = (k: number) => cur[k - L0 + 1];
-  const curAgeAt = (k: number) => car.setAge + (k - L0 + 1);
+  const curAgeAt = (k: number) => car.setLimitLaps + (k - L0 + 1);
   const stint = (c: Compound, from: number, to: number) => (from > to ? 0 : stintTime(ctx, d, from, to, freshTyre(b.model, c, ageOf(c)), pace).t);
-  const penaltyFor = (cs: Compound[]) => (compoundRuleMet([...car.stints, ...cs.map((compound) => ({ compound }))]) ? 0 : COMPOUND_PENALTY);
+  const penaltyFor = (cs: Compound[]) => RULE_PENALTY * ruleProblems(s.rules, [...car.stints, ...cs.map((compound) => ({ compound }))]).length;
   const overLimit = (age: number) => (limit && age > limit ? 1 : 0);
+  const limAge = (c: Compound) => (s.rules.setLimitRaceLapsOnly ? 0 : ageOf(c));
 
   const opts: StrategyOption[] = [];
   // Stay out.
@@ -116,7 +118,7 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
     const byLap: Record<string, number[]> = {};
     for (const c of comps) {
       for (let k = L0; k <= N - 1; k++) {
-        if (overLimit(curAgeAt(k)) || overLimit(ageOf(c) + N - k)) continue;
+        if (overLimit(curAgeAt(k)) || overLimit(limAge(c) + N - k)) continue;
         const pen = penaltyFor([c]);
         const t = curTo(k) + lossAt(k) + stint(c, k + 1, N) + pen;
         (byLap[c] ??= [])[k] = t;
@@ -149,9 +151,9 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
           for (let k2 = k1 + 1; k2 <= N - 1; k2++) {
             t2 += modelLap(b.model, b.track, d, k2, N, ty2, b.wetness[k2 - 1] ?? 0, pace);
             ty2 = ageTyre(b.model, ty2, pace, 1);
-            if (overLimit(ageOf(c1) + k2 - k1)) break;
+            if (overLimit(limAge(c1) + k2 - k1)) break;
             if (k2 - k1 < 3) continue;
-            if (overLimit(ageOf(c2) + N - k2)) continue;
+            if (overLimit(limAge(c2) + N - k2)) continue;
             const t = base + t2 + stint(c2, k2 + 1, N);
             if (t < best.time) best = { time: t, k1, k2, c1, c2 };
           }

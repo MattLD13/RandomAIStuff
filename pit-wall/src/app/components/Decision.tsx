@@ -95,7 +95,8 @@ export function DecisionPanel({ ctx, race, d, pace }: { ctx: RaceContext; race: 
             <Tyre c={c as any} size={16} /> {n.fresh} new{n.used ? `, ${n.used} used` : ''}
           </span>
         ))}
-        {ctx.bundle.track.maxLapsPerSet ? <span className="setchip warn">max {ctx.bundle.track.maxLapsPerSet} laps a set</span> : null}
+        {race.rules.maxLapsPerSet ? <span className="setchip warn">max {race.rules.maxLapsPerSet} laps a set</span> : null}
+        {race.rules.minStops ? <span className="setchip warn">min {race.rules.minStops} stops</span> : null}
       </div>
     </div>
   );

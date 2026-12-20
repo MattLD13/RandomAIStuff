@@ -1,9 +1,9 @@
-import type { Compound, RaceBundle } from '../data/types';
-import { pointsFor } from '../data/types';
+import type { Compound, DrillEntry, RaceBundle } from '../data/types';
 import type { RaceContext } from '../engine/context';
 import { endDrillWindow, findDrills, startDrill, type Drill } from '../engine/drills';
 import { createQuali, gridFromQuali, partsReached, runPart, type QualiState } from '../engine/quali';
 import { createRace, stepLap, type Command, type RaceState } from '../engine/race';
+import { circuitSlug, realPointsOf, realRules, withWhatIf, type Rules } from '../engine/regs';
 import type { SavedGame } from './store';
 
 // A game session is rebuilt from its save by replaying: the engine is deterministic, so the
@@ -15,6 +15,8 @@ export interface Session {
   quali: QualiState | null;
   race: RaceState | null;
   drill: Drill | null;
+  /** The drill's star targets, when it is a drill. */
+  entry?: DrillEntry;
 }
 
 export const playerDriversOf = (b: RaceBundle, team: string) => b.drivers.filter((d) => d.team === team).map((d) => d.number);
@@ -36,6 +38,7 @@ export function newRace(ctx: RaceContext, save: SavedGame, quali: QualiState | n
     grid,
     startCompounds: save.startCompounds,
     qualiPart: quali ? partsReached(quali) : undefined,
+    whatIf: save.whatIf,
   });
 }
 
@@ -101,7 +104,7 @@ export function gradeRace(b: RaceBundle, race: RaceState): Grade {
   const mine = race.playerDrivers;
   const res = race.result ?? [];
   const points = mine.reduce((a, d) => a + (res.find((r) => r.d === d)?.points ?? 0), 0);
-  const realPoints = mine.reduce((a, d) => a + pointsFor(b.classification.find((c) => c.driver === d)?.position ?? null), 0);
+  const realPoints = mine.reduce((a, d) => a + realPointsOf(b, d), 0);
   const positionsGained = mine.reduce((a, d) => {
     const real = b.classification.find((c) => c.driver === d)?.position ?? b.drivers.length;
     const sim = res.find((r) => r.d === d)?.pos ?? b.drivers.length;
@@ -112,11 +115,16 @@ export function gradeRace(b: RaceBundle, race: RaceState): Grade {
   const letter = score >= 10 ? 'A+' : score >= 5 ? 'A' : score >= 1.5 ? 'B' : score >= -1 ? 'C' : score >= -5 ? 'D' : 'F';
   const summary =
     pointsGained > 0
-      ? `${pointsGained} more points than ${team} really scored.`
+      ? `${pointsGained} more ${pointsGained === 1 ? 'point' : 'points'} than ${team} really scored.`
       : pointsGained < 0
-        ? `${-pointsGained} fewer points than ${team} really scored.`
+        ? `${-pointsGained} fewer ${pointsGained === -1 ? 'point' : 'points'} than ${team} really scored.`
         : `Same points as ${team} really scored.`;
   return { letter, pointsGained, positionsGained, points, realPoints, summary };
+}
+
+/** Rules for a weekend before the race exists (quali screen). */
+export function weekendRules(b: RaceBundle, save: SavedGame): Rules {
+  return withWhatIf(realRules(b.year, circuitSlug(b.circuit)), save.whatIf ?? [], b.totalLaps);
 }
 
 export function defaultStartCompounds(b: RaceBundle, team: string): Record<number, Compound> {

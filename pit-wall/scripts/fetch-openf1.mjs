@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Pull every 2026 race weekend from OpenF1 (https://openf1.org) into data/raw/.
+// Pull every race weekend of a season from OpenF1 (https://openf1.org) into data/raw/<year>/.
+// OpenF1 has full timing from 2023 on.
 //
-// One folder per race: data/raw/<round>-<slug>/<endpoint>.json. Files that already exist
+// One folder per race: data/raw/<year>/<round>-<slug>/<endpoint>.json. Files that already exist
 // are skipped, so a run that fails part-way (Mexico City and Sao Paulo did in the
 // prototype) can be restarted and only fetches what is missing.
 //
@@ -12,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const RAW = join(ROOT, 'data', 'raw');
+const RAW_ROOT = join(ROOT, 'data', 'raw');
 const API = 'https://api.openf1.org/v1';
 
 const args = process.argv.slice(2);
@@ -23,6 +24,7 @@ const arg = (name, def) => {
 const YEAR = Number(arg('--year', '2026'));
 const ONLY = arg('--only', null);
 const FORCE = args.includes('--force');
+const RAW = join(RAW_ROOT, String(YEAR));
 
 // OpenF1's free tier allows a few requests a second; stay well under it.
 const GAP_MS = 1200;

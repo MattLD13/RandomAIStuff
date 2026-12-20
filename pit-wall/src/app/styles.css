@@ -230,3 +230,28 @@ kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 4
   .cars { grid-template-columns: 1fr; }
   .cars .orders { grid-column: auto; }
 }
+
+/* Drill loop: shot clock, stars, career */
+.shotclock { display: flex; align-items: center; gap: 8px; min-width: 220px; flex: 1; }
+.shotclock .track { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.shotclock .fill { height: 100%; background: var(--accent); transition: width 0.1s linear; }
+.shotclock .secs { font-weight: 800; font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+.shotclock.urgent .fill { background: #ff4d4d; }
+.shotclock.urgent .secs { color: #ff4d4d; animation: pulse 0.5s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: 1; } to { opacity: 0.45; } }
+.stars { color: #4a5363; letter-spacing: 1px; white-space: nowrap; }
+.stars .on { color: #ffc531; }
+.stars.big { font-size: 44px; letter-spacing: 6px; }
+.daily .row, .menu .row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.seasons { margin: 8px 12px; }
+.seasons button { flex: 1; }
+.career { display: grid; gap: 10px; padding: 0 12px 24px; }
+.drillrow { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px; margin-top: 6px; }
+.goals { display: grid; gap: 6px; margin: 12px 0; }
+.outcome { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.outcome .menu.row { display: flex; gap: 10px; justify-content: center; width: 100%; }
+.outcome .menu.row button { flex: 1; max-width: 220px; }
+.rules ul { margin: 6px 0 14px; padding-left: 18px; }
+.whatifs { display: grid; gap: 8px; margin: 8px 0 14px; }
+.whatif { display: grid; gap: 2px; text-align: left; padding: 10px 12px; }
+.whatif.on { border-color: var(--accent); background: rgba(0, 212, 190, 0.12); }

@@ -1,98 +1,81 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Compound, RaceBundle, RaceIndexEntry } from '../../data/types';
-import type { RaceContext } from '../../engine/context';
-import { findDrills, scoreDrill, type Drill } from '../../engine/drills';
+import { scoreDrill } from '../../engine/drills';
 import { CUTS, planOdds, type QualiState, type RunPlan } from '../../engine/quali';
 import type { RaceState } from '../../engine/race';
-import { loadBundle, loadContext, loadIndex } from '../data';
+import { loadBundle, loadIndex } from '../data';
+import { WHAT_IFS, circuitSlug, realRules, type WhatIf } from '../../engine/regs';
 import { gap, lapTime, teamShort } from '../format';
-import { gradeRace, playerDriversOf, type Session } from '../game';
-import { listBests, type DrillBest, type SavedGame } from '../store';
+import { gradeRace, playerDriversOf, weekendRules, type Session } from '../game';
+import type { DrillResult } from '../App';
 import { TeamBar, Tyre } from './bits';
+import { DrillOutcome } from './Career';
 import { compoundsFor } from './CarPanel';
 
-export function Home(props: { saves: SavedGame[]; onNew: () => void; onDrills: () => void; onResume: (s: SavedGame) => void; onDelete: (s: SavedGame) => void }) {
-  const live = props.saves.filter((s) => s.phase !== 'done').sort((a, b) => b.updatedAt - a.updatedAt);
-  return (
-    <div className="home">
-      <div className="hero">
-        <h1>PIT WALL</h1>
-        <p>Head of strategy at a real 2026 race weekend. Every lap, every tyre and every safety car comes from the real race.</p>
-      </div>
-      <div className="menu">
-        <button className="primary big" onClick={props.onNew}>
-          Full weekend
-          <span className="small">Quali run plans, start tyres, every call for both cars</span>
-        </button>
-        <button className="big" onClick={props.onDrills}>
-          Scenario drills
-          <span className="small">Drop into a real SC, VSC or undercut fight and beat what really happened</span>
-        </button>
-      </div>
-      {live.length > 0 && (
-        <div className="panel">
-          <h2>Continue</h2>
-          {live.map((s) => (
-            <div key={s.key} className="saverow">
-              <button className="link" onClick={() => props.onResume(s)}>
-                {s.label} <span className="muted small">{s.phase === 'race' ? `lap ${s.lap}` : s.phase}</span>
-              </button>
-              <button className="ghost small" onClick={() => props.onDelete(s)} aria-label="Delete save">
-                ✕
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
-      <p className="small muted foot">Works offline once loaded. Data: OpenF1 (openf1.org). Personal use.</p>
-    </div>
-  );
-}
-
-export function RacePicker({ onPick, onBack }: { onPick: (raceId: string, team: string) => void; onBack: () => void }) {
+export function RacePicker({ onPick, onBack }: { onPick: (raceId: string, team: string, whatIf: WhatIf[]) => void; onBack: () => void }) {
   const [index, setIndex] = useState<RaceIndexEntry[]>([]);
+  const [year, setYear] = useState<number | null>(null);
   const [race, setRace] = useState<string | null>(null);
+  const [team, setTeam] = useState<string | null>(null);
+  const [whatIf, setWhatIf] = useState<WhatIf[]>([]);
   const [bundle, setBundle] = useState<RaceBundle | null>(null);
   useEffect(() => {
-    loadIndex().then(setIndex);
+    loadIndex().then((ix) => {
+      setIndex(ix);
+      setYear((y) => y ?? Math.max(...ix.map((e) => e.year ?? 2026)));
+    });
   }, []);
   useEffect(() => {
     if (race) loadBundle(race).then(setBundle);
   }, [race]);
+  const years = [...new Set(index.map((e) => e.year ?? 2026))].sort();
+  const real = bundle ? realRules(bundle.year, circuitSlug(bundle.circuit)) : null;
+  const back = team ? () => setTeam(null) : race ? () => setRace(null) : onBack;
   return (
     <div className="picker">
       <header className="subbar">
-        <button className="ghost" onClick={race ? () => setRace(null) : onBack}>
+        <button className="ghost" onClick={back}>
           ‹ Back
         </button>
-        <h2>{race ? 'Pick your team' : 'Pick a race'}</h2>
+        <h2>{team ? 'Rules' : race ? 'Pick your team' : 'Pick a race'}</h2>
       </header>
       {!race && (
-        <div className="racelist">
-          {index.map((e) => (
-            <button key={e.id} className="racecard" onClick={() => setRace(e.id)}>
-              <span className="round">R{e.round}</span>
-              <span className="rname">{e.name.replace(' Grand Prix', '')}</span>
-              <span className="small muted">
-                {e.date} · {e.totalLaps} laps · won by {e.winner}
-              </span>
-              <span className="small">
-                {e.neutral.map((n) => (
-                  <span key={n.lap} className={`chip chip-${n.kind.toLowerCase()}`}>
-                    {n.kind} L{n.lap}
+        <>
+          <div className="seg seasons">
+            {years.map((y) => (
+              <button key={y} className={y === year ? 'on' : ''} onClick={() => setYear(y)}>
+                {y}
+              </button>
+            ))}
+          </div>
+          <div className="racelist">
+            {index
+              .filter((e) => (e.year ?? 2026) === year)
+              .map((e) => (
+                <button key={e.id} className="racecard" onClick={() => setRace(e.id)}>
+                  <span className="round">R{e.round}</span>
+                  <span className="rname">{e.name.replace(' Grand Prix', '')}</span>
+                  <span className="small muted">
+                    {e.date} · {e.totalLaps} laps · won by {e.winner}
                   </span>
-                ))}
-              </span>
-            </button>
-          ))}
-        </div>
+                  <span className="small">
+                    {e.neutral.map((n) => (
+                      <span key={n.lap} className={`chip chip-${n.kind.toLowerCase()}`}>
+                        {n.kind} L{n.lap}
+                      </span>
+                    ))}
+                  </span>
+                </button>
+              ))}
+          </div>
+        </>
       )}
-      {race && bundle && (
+      {race && !team && bundle && (
         <div className="teamlist">
           {[...new Set(bundle.drivers.map((d) => d.team))].map((t) => {
             const ds = bundle.drivers.filter((d) => d.team === t);
             return (
-              <button key={t} className="teamcard" onClick={() => onPick(race, t)}>
+              <button key={t} className="teamcard" onClick={() => setTeam(t)}>
                 <TeamBar color={ds[0].teamColor} />
                 <span className="tname">{teamShort(t)}</span>
                 <span className="small muted">
@@ -108,6 +91,34 @@ export function RacePicker({ onPick, onBack }: { onPick: (raceId: string, team: 
           })}
         </div>
       )}
+      {race && team && bundle && real && (
+        <div className="panel rules">
+          <h3>{bundle.year} rules at {bundle.location}</h3>
+          <ul className="small">
+            <li>Two dry compounds unless wet tyres are used.</li>
+            <li>{real.overtakeAid === 'DRS' ? 'DRS within a second of the car ahead.' : 'Overtake mode (manual override) instead of DRS.'}</li>
+            {real.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+          <h3>What-if rules</h3>
+          <p className="small muted">Change the rules for this weekend. The AI strategists re-plan for them; your grade is still against the real result.</p>
+          <div className="whatifs">
+            {WHAT_IFS.filter((w) => !(w.id === 'fastest-lap' && real.fastestLapPoint)).map((w) => {
+              const on = whatIf.includes(w.id);
+              return (
+                <button key={w.id} className={`whatif ${on ? 'on' : ''}`} onClick={() => setWhatIf(on ? whatIf.filter((x) => x !== w.id) : [...whatIf, w.id])}>
+                  <b>{w.label}</b>
+                  <span className="small">{w.text}</span>
+                </button>
+              );
+            })}
+          </div>
+          <button className="primary wide" onClick={() => onPick(race, team, whatIf)}>
+            {whatIf.length ? 'Start with what-if rules' : 'Start with the real rules'}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -119,6 +130,7 @@ export function QualiScreen(props: { sess: Session; onRun: (plans: Record<number
   const mine = q.playerDrivers;
   const [plans, setPlans] = useState<Record<number, RunPlan>>({});
   const [starts, setStarts] = useState<Record<number, Compound>>(props.sess.save.startCompounds);
+  const rules = weekendRules(b, props.sess.save);
   const part = q.part;
   const inPart = (d: number) => q.out[d] == null;
   const code = (d: number) => b.drivers.find((x) => x.number === d)?.code ?? '';
@@ -237,8 +249,8 @@ export function QualiScreen(props: { sess: Session; onRun: (plans: Record<number
           ))}
           <p className="small muted">
             {b.track.graining ? 'Cold track: mediums grain from laps 3 to 8 and take time to warm up. ' : ''}
-            Two dry compounds are required in the race unless you use wet tyres (30 s penalty otherwise).
-            {b.track.maxLapsPerSet ? ` Max ${b.track.maxLapsPerSet} laps on any set, quali laps included.` : ''}
+            {rules.twoCompounds ? 'Two dry compounds are required in the race unless you use wet tyres (30 s penalty otherwise). ' : 'No two-compound rule this weekend. '}
+            {rules.notes.join(' ')}
           </p>
           <button className="primary wide" onClick={() => props.onDone(starts)}>
             Go to the grid
@@ -249,7 +261,19 @@ export function QualiScreen(props: { sess: Session; onRun: (plans: Record<number
   );
 }
 
-export function Results({ sess, onHome, onRetry, drillResult }: { sess: Session; onHome: () => void; onRetry?: () => void; drillResult?: { best: DrillBest; isNew: boolean } | null }) {
+export function Results({
+  sess,
+  onHome,
+  onRetry,
+  onNext,
+  drillResult,
+}: {
+  sess: Session;
+  onHome: () => void;
+  onRetry: () => void;
+  onNext: (() => void) | null;
+  drillResult: DrillResult | null;
+}) {
   const { ctx, drill } = sess;
   const race = sess.race!;
   const b = ctx.bundle;
@@ -263,15 +287,28 @@ export function Results({ sess, onHome, onRetry, drillResult }: { sess: Session;
           {b.name} · {drill ? 'Drill result' : 'Race result'}
         </h2>
       </header>
+      {drill && sess.entry && drillResult && (
+        <DrillOutcome
+          entry={sess.entry}
+          score={drillResult.score}
+          stars={drillResult.stars}
+          best={drillResult.best}
+          isNew={drillResult.isNew}
+          prevStars={drillResult.prevStars}
+          onRetry={onRetry}
+          onNext={onNext}
+        />
+      )}
       <div className="panel gradebox">
-        <div className={`grade grade-${grade.letter[0]}`}>{grade.letter}</div>
+        {/* A drill is graded in stars above; the letter is for full weekends. */}
+        {!drill && <div className={`grade grade-${grade.letter[0]}`}>{grade.letter}</div>}
         <div>
           <div className="big">{grade.summary}</div>
           <div className="small muted">
             Points {grade.points} vs real {grade.realPoints} · places {grade.positionsGained >= 0 ? '+' : ''}
             {grade.positionsGained}
             {ds && ` · drill score ${ds.score}`}
-            {drillResult && (drillResult.best.attempts === 1 ? ' · first attempt' : drillResult.isNew ? ' · new personal best!' : ` · best ${drillResult.best.score}`)}
+            {race.rules.whatIf.length > 0 && ' · what-if rules (real teams raced under the real ones)'}
           </div>
         </div>
       </div>
@@ -311,7 +348,7 @@ export function Results({ sess, onHome, onRetry, drillResult }: { sess: Session;
                     <TeamBar color={car.color} />
                     {car.code}
                   </td>
-                  <td className="num small">{r.status === 'DNF' ? 'DNF' : r.lapsDown ? `+${r.lapsDown} lap` : r.pos === 1 ? lapTime(r.time) : gap(r.gap, 3)}</td>
+                  <td className="num small">{r.status !== 'FIN' ? r.status : r.lapsDown ? `+${r.lapsDown} lap` : r.pos === 1 ? lapTime(r.time) : gap(r.gap, 3)}</td>
                   <td className="small">{r.points ? `${r.points} pts` : ''}</td>
                   <td className={`small ${diff > 0 ? 'ok' : diff < 0 ? 'warn' : 'muted'}`}>
                     real {real?.position ? `P${real.position}` : real?.status}
@@ -323,7 +360,7 @@ export function Results({ sess, onHome, onRetry, drillResult }: { sess: Session;
         </table>
       </div>
       <div className="menu">
-        {onRetry && (
+        {!drill && (
           <button className="primary" onClick={onRetry}>
             Try again
           </button>
@@ -348,54 +385,6 @@ function StintBar({ label, total, stints }: { label: string; total: number; stin
           >
             {s.to - s.from >= 4 ? `${s.compound[0]} ${s.to - s.from + 1}` : ''}
           </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function DrillList({ onPlay, onBack }: { onPlay: (d: Drill) => void; onBack: () => void }) {
-  const [drills, setDrills] = useState<Drill[] | null>(null);
-  const [bests, setBests] = useState<Record<string, DrillBest>>({});
-  useEffect(() => {
-    (async () => {
-      const index = await loadIndex();
-      const all: Drill[] = [];
-      for (const e of index) {
-        const ctx: RaceContext = await loadContext(e.id);
-        all.push(...findDrills(ctx.bundle, ctx));
-      }
-      setDrills(all);
-      setBests(Object.fromEntries((await listBests()).map((x) => [x.drillId, x])));
-    })();
-  }, []);
-  return (
-    <div className="drills">
-      <header className="subbar">
-        <button className="ghost" onClick={onBack}>
-          ‹ Back
-        </button>
-        <h2>Scenario drills</h2>
-      </header>
-      <p className="small muted pad">
-        The race runs exactly as it really did up to the moment. You get a few laps and up to 3 calls; then the AI strategist runs your cars to the flag. Score = points
-        gained vs real × 10 + places gained.
-      </p>
-      {!drills && <p className="pad">Loading drills…</p>}
-      <div className="drilllist">
-        {drills?.map((d) => (
-          <button key={d.id} className="drillcard" onClick={() => onPlay(d)}>
-            <span className={`chip chip-${d.kind.toLowerCase()}`}>{d.kind === 'late' ? 'LATE' : d.kind.toUpperCase()}</span>
-            <span className="dtitle">{d.title}</span>
-            <span className="small">{teamShort(d.team)}</span>
-            <span className="small muted">{d.brief}</span>
-            {bests[d.id] && (
-              <span className="small best">
-                Best {bests[d.id].score} ({bests[d.id].pointsGained >= 0 ? '+' : ''}
-                {bests[d.id].pointsGained} pts) · {bests[d.id].attempts} tries
-              </span>
-            )}
-          </button>
         ))}
       </div>
     </div>

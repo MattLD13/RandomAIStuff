@@ -6,11 +6,12 @@ import { createQuali, finalOrder, gridFromQuali, runPart } from '../src/engine/q
 import { createRace, runTo, stepLap, type Command } from '../src/engine/race';
 import { rand } from '../src/engine/rng';
 import { checkBox } from '../src/engine/rules';
+import { realRules, ruleProblems } from '../src/engine/regs';
 import { cutDeltas, projectStrategies, rejoinIfBox } from '../src/engine/strategy';
 import { load } from './helpers';
 
 const vegas = () => {
-  const b = load('las-vegas');
+  const b = load('2026-21-las-vegas');
   return { b, ctx: buildContext(b) };
 };
 const byCode = (b: ReturnType<typeof load>, code: string) => b.drivers.find((d) => d.code === code)!.number;
@@ -46,7 +47,7 @@ describe('race engine', () => {
     const { ctx, b } = vegas();
     const end = runTo(ctx, createRace(ctx, { seed: 1, playerTeam: 'Ferrari' }));
     for (const d of [byCode(b, 'LEC'), byCode(b, 'HAM')]) {
-      expect(end.cars[d].penalties.some((p) => p.why.includes('two dry'))).toBe(true);
+      expect(end.cars[d].penalties.some((p) => p.why.includes('second dry compound'))).toBe(true);
     }
   });
 
@@ -175,7 +176,7 @@ describe('strategy panel', () => {
 
 describe('qualifying', () => {
   it('safe runs reproduce the real order and real grid', () => {
-    const b = load('las-vegas');
+    const b = load('2026-21-las-vegas');
     let q = createQuali(b, 1, [byCode(b, 'LEC'), byCode(b, 'HAM')]);
     for (let i = 0; i < 3; i++) q = runPart(b, q, {});
     const real = [...b.quali].sort((a, c) => (a.position ?? 99) - (c.position ?? 99)).map((x) => x.driver);
@@ -183,7 +184,7 @@ describe('qualifying', () => {
     expect(gridFromQuali(b, q.order, q.sameAsReal)).toEqual(b.grid);
   });
   it('team tow: the tow car gives up about 0.4 s, the other gains about 0.25 s', () => {
-    const b = load('las-vegas');
+    const b = load('2026-21-las-vegas');
     const lec = byCode(b, 'LEC');
     const ham = byCode(b, 'HAM');
     // Find a seed where the tow run is not ruined.
@@ -213,5 +214,53 @@ describe('scenario drills', () => {
     const end = runTo(ctx, endDrillWindow(ctx, s));
     const score = scoreDrill(b, end, sc!.team);
     expect(score.pointsGained).toBe(0);
+  });
+
+  describe('regulations', () => {
+    it('knows the real rules by season', () => {
+      expect(realRules(2023, 'lusail').maxLapsPerSet).toBe(18);
+      expect(realRules(2024, 'lusail').maxLapsPerSet).toBeNull();
+      expect(realRules(2025, 'lusail').maxLapsPerSet).toBe(25);
+      expect(realRules(2025, 'monte-carlo').minStops).toBe(2);
+      expect(realRules(2024, 'monte-carlo').minStops).toBe(0);
+      expect(realRules(2024, 'sakhir').fastestLapPoint).toBe(true);
+      expect(realRules(2025, 'sakhir').fastestLapPoint).toBe(false);
+      expect(realRules(2026, 'sakhir').overtakeAid).toBe('Overtake mode');
+    });
+
+    it('two-stop what-if: every AI car stops twice and nobody is penalised', () => {
+      const { ctx, b } = vegas();
+      const end = runTo(ctx, createRace(ctx, { seed: 4, whatIf: ['two-stops'] }));
+      expect(end.rules.minStops).toBe(2);
+      for (const r of end.result!) {
+        if (r.status !== 'FIN') continue;
+        expect(end.cars[r.d].stints.length - 1).toBeGreaterThanOrEqual(2);
+        expect(ruleProblems(end.rules, end.cars[r.d].stints)).toEqual([]);
+      }
+    });
+
+    it('tyre cap what-if: no AI set passes the cap', () => {
+      const { ctx } = vegas();
+      const end = runTo(ctx, createRace(ctx, { seed: 4, whatIf: ['tyre-cap'] }));
+      const cap = end.rules.maxLapsPerSet!;
+      expect(cap).toBe(18);
+      for (const c of Object.values(end.cars)) expect(c.setLimitBroken).toBe(false);
+    });
+
+    it('reverse grid what-if flips the top ten', () => {
+      const { ctx, b } = vegas();
+      const s = createRace(ctx, { seed: 4, whatIf: ['reverse-grid'] });
+      expect(s.order[0]).toBe(b.grid[9]);
+      expect(s.order[9]).toBe(b.grid[0]);
+    });
+
+    it('fastest lap what-if gives one point to a top-ten finisher', () => {
+      const { ctx } = vegas();
+      const end = runTo(ctx, createRace(ctx, { seed: 4, whatIf: ['fastest-lap'] }));
+      const fl = end.result!.filter((r) => r.fastestLap);
+      expect(fl.length).toBeLessThanOrEqual(1);
+      const total = end.result!.reduce((a, r) => a + r.points, 0);
+      expect(total).toBe(101 + fl.length);
+    });
   });
 });

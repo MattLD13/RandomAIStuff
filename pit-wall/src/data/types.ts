@@ -97,6 +97,8 @@ export interface FittedModel {
   fit: {
     cleanLaps: number;
     raw: Partial<Record<Compound, { offset: number | null; wear: number | null; n: number }>>;
+    /** Earlier races at this circuit whose fits were the tyre prior. */
+    priorFrom?: string[];
   };
 }
 
@@ -122,8 +124,6 @@ export interface TrackConfig {
   warmup?: [number, number, number];
   /** Graining: compound -> [first age, last age, peak seconds]. */
   graining?: Partial<Record<Compound, [number, number, number]>>;
-  /** Max laps on one set across quali and race (Qatar 2026: 27). */
-  maxLapsPerSet?: number;
   /** Seconds between grid slots at the start. */
   gridSlot: number;
 }
@@ -164,6 +164,7 @@ export interface RaceBundle {
 
 export interface RaceIndexEntry {
   id: string;
+  year: number;
   round: number;
   name: string;
   location: string;
@@ -177,3 +178,26 @@ export interface RaceIndexEntry {
 
 export const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 export const pointsFor = (pos: number | null) => (pos && pos <= 10 ? POINTS[pos - 1] : 0);
+
+/** A drill as stored in drills.json: the moment plus what the search found was possible. */
+export interface DrillEntry {
+  id: string;
+  raceId: string;
+  race: string;
+  startLap: number;
+  team: string;
+  kind: 'SC' | 'VSC' | 'RED' | 'undercut' | 'late';
+  title: string;
+  brief: string;
+  window: number;
+  maxCalls: number;
+  year: number;
+  round: number;
+  targets: {
+    baseline: number;
+    best: number;
+    bestCalls: { d: number; code: string; lap: number; compound: Compound }[];
+    stars: [number, number, number];
+    difficulty: 1 | 2 | 3;
+  };
+}

@@ -1,5 +1,5 @@
 import type { RaceBundle } from '../data/types';
-import { pointsFor } from '../data/types';
+import { realPointsOf } from './regs';
 import { buildContext, type RaceContext } from './context';
 import { applyCommand, createRace, runTo, type RaceState } from './race';
 
@@ -22,11 +22,11 @@ export interface Drill {
   maxCalls: number;
 }
 
-export const DRILL_WINDOW = 4;
+export const DRILL_WINDOW = 6;
 export const DRILL_CALLS = 3;
 
 function realTeamPoints(b: RaceBundle, team: string) {
-  return b.classification.filter((c) => b.drivers.find((d) => d.number === c.driver)?.team === team).reduce((a, c) => a + pointsFor(c.position), 0);
+  return b.classification.filter((c) => b.drivers.find((d) => d.number === c.driver)?.team === team).reduce((a, c) => a + realPointsOf(b, c.driver), 0);
 }
 
 function realPositions(b: RaceBundle, team: string) {
@@ -160,7 +160,7 @@ export interface DrillScore {
   pointsGained: number;
   positionsGained: number;
   score: number;
-  cars: { d: number; code: string; real: number | null; sim: number }[];
+  cars: { d: number; code: string; real: number | null; sim: number | null }[];
 }
 
 export function scoreDrill(b: RaceBundle, s: RaceState, team: string): DrillScore {
@@ -169,11 +169,12 @@ export function scoreDrill(b: RaceBundle, s: RaceState, team: string): DrillScor
     d: r.d,
     code: b.drivers.find((x) => x.number === r.d)?.code ?? '',
     real: r.pos,
-    sim: res.find((x) => x.d === r.d)?.pos ?? 99,
+    sim: res.find((x) => x.d === r.d)?.pos ?? null,
   }));
-  const points = cars.reduce((a, c) => a + pointsFor(c.sim), 0);
+  const points = cars.reduce((a, c) => a + (res.find((x) => x.d === c.d)?.points ?? 0), 0);
   const realPoints = realTeamPoints(b, team);
-  const positionsGained = cars.reduce((a, c) => a + ((c.real ?? 22) - c.sim), 0);
+  // A car out of the classification counts as last, in reality and in the sim alike.
+  const positionsGained = cars.reduce((a, c) => a + ((c.real ?? 22) - (c.sim ?? 22)), 0);
   return {
     points,
     realPoints,

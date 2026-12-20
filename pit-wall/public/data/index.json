@@ -1,6 +1,2442 @@
 [
  {
+  "id": "2023-01-sakhir",
+  "year": 2023,
+  "round": 1,
+  "name": "Bahrain Grand Prix",
+  "location": "Sakhir",
+  "date": "2023-03-05",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 41,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.013,
+   "exact": 17,
+   "modelOnlyMae": 0.71
+  }
+ },
+ {
+  "id": "2023-02-jeddah",
+  "year": 2023,
+  "round": 2,
+  "name": "Saudi Arabian Grand Prix",
+  "location": "Jeddah",
+  "date": "2023-03-19",
+  "totalLaps": 50,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "PER",
+  "neutral": [
+   {
+    "lap": 18,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.043,
+   "exact": 18,
+   "modelOnlyMae": 0.89
+  }
+ },
+ {
+  "id": "2023-03-melbourne",
+  "year": 2023,
+  "round": 3,
+  "name": "Australian Grand Prix",
+  "location": "Melbourne",
+  "date": "2023-04-02",
+  "totalLaps": 58,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   },
+   {
+    "lap": 7,
+    "kind": "SC"
+   },
+   {
+    "lap": 9,
+    "kind": "RED"
+   },
+   {
+    "lap": 18,
+    "kind": "VSC"
+   },
+   {
+    "lap": 54,
+    "kind": "SC"
+   },
+   {
+    "lap": 56,
+    "kind": "RED"
+   },
+   {
+    "lap": 57,
+    "kind": "SC"
+   },
+   {
+    "lap": 58,
+    "kind": "RED"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.026,
+   "exact": 17,
+   "modelOnlyMae": 3.41
+  }
+ },
+ {
+  "id": "2023-04-baku",
+  "year": 2023,
+  "round": 4,
+  "name": "Azerbaijan Grand Prix",
+  "location": "Baku",
+  "date": "2023-04-30",
+  "totalLaps": 51,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "PER",
+  "neutral": [
+   {
+    "lap": 11,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.03,
+   "exact": 18,
+   "modelOnlyMae": 0.56
+  }
+ },
+ {
+  "id": "2023-05-miami",
+  "year": 2023,
+  "round": 5,
+  "name": "Miami Grand Prix",
+  "location": "Miami",
+  "date": "2023-05-07",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.025,
+   "exact": 20,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2023-06-monaco",
+  "year": 2023,
+  "round": 6,
+  "name": "Monaco Grand Prix",
+  "location": "Monaco",
+  "date": "2023-05-28",
+  "totalLaps": 78,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.006,
+   "exact": 19,
+   "modelOnlyMae": 2.63
+  }
+ },
+ {
+  "id": "2023-07-barcelona",
+  "year": 2023,
+  "round": 7,
+  "name": "Spanish Grand Prix",
+  "location": "Barcelona",
+  "date": "2023-06-04",
+  "totalLaps": 66,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.056,
+   "exact": 20,
+   "modelOnlyMae": 1.9
+  }
+ },
+ {
+  "id": "2023-08-montreal",
+  "year": 2023,
+  "round": 8,
+  "name": "Canadian Grand Prix",
+  "location": "Montréal",
+  "date": "2023-06-18",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 8,
+    "kind": "VSC"
+   },
+   {
+    "lap": 12,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.01,
+   "exact": 18,
+   "modelOnlyMae": 1.56
+  }
+ },
+ {
+  "id": "2023-09-spielberg",
+  "year": 2023,
+  "round": 9,
+  "name": "Austrian Grand Prix",
+  "location": "Spielberg",
+  "date": "2023-07-02",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "SC"
+   },
+   {
+    "lap": 15,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.025,
+   "exact": 19,
+   "modelOnlyMae": 1.26
+  }
+ },
+ {
+  "id": "2023-10-silverstone",
+  "year": 2023,
+  "round": 10,
+  "name": "British Grand Prix",
+  "location": "Silverstone",
+  "date": "2023-07-09",
+  "totalLaps": 52,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 33,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.024,
+   "exact": 18,
+   "modelOnlyMae": 2
+  }
+ },
+ {
+  "id": "2023-11-budapest",
+  "year": 2023,
+  "round": 11,
+  "name": "Hungarian Grand Prix",
+  "location": "Budapest",
+  "date": "2023-07-23",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.014,
+   "exact": 18,
+   "modelOnlyMae": 0.78
+  }
+ },
+ {
+  "id": "2023-12-spa-francorchamps",
+  "year": 2023,
+  "round": 12,
+  "name": "Belgian Grand Prix",
+  "location": "Spa-Francorchamps",
+  "date": "2023-07-30",
+  "totalLaps": 44,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.113,
+   "exact": 18,
+   "modelOnlyMae": 0.89
+  }
+ },
+ {
+  "id": "2023-13-zandvoort",
+  "year": 2023,
+  "round": 13,
+  "name": "Dutch Grand Prix",
+  "location": "Zandvoort",
+  "date": "2023-08-27",
+  "totalLaps": 72,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 17,
+    "kind": "SC"
+   },
+   {
+    "lap": 64,
+    "kind": "SC"
+   },
+   {
+    "lap": 65,
+    "kind": "RED"
+   },
+   {
+    "lap": 66,
+    "kind": "SC"
+   },
+   {
+    "lap": 67,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.057,
+   "exact": 17,
+   "modelOnlyMae": 2.35
+  }
+ },
+ {
+  "id": "2023-14-monza",
+  "year": 2023,
+  "round": 14,
+  "name": "Italian Grand Prix",
+  "location": "Monza",
+  "date": "2023-09-03",
+  "totalLaps": 51,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.073,
+   "exact": 18,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2023-15-marina-bay",
+  "year": 2023,
+  "round": 15,
+  "name": "Singapore Grand Prix",
+  "location": "Marina Bay",
+  "date": "2023-09-17",
+  "totalLaps": 62,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "SAI",
+  "neutral": [
+   {
+    "lap": 20,
+    "kind": "SC"
+   },
+   {
+    "lap": 44,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.018,
+   "exact": 16,
+   "modelOnlyMae": 2.25
+  }
+ },
+ {
+  "id": "2023-16-suzuka",
+  "year": 2023,
+  "round": 16,
+  "name": "Japanese Grand Prix",
+  "location": "Suzuka",
+  "date": "2023-09-24",
+  "totalLaps": 53,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   },
+   {
+    "lap": 14,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.029,
+   "exact": 15,
+   "modelOnlyMae": 0.93
+  }
+ },
+ {
+  "id": "2023-17-lusail",
+  "year": 2023,
+  "round": 17,
+  "name": "Qatar Grand Prix",
+  "location": "Lusail",
+  "date": "2023-10-08",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "AlphaTauri",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.021,
+   "exact": 17,
+   "modelOnlyMae": 1.29
+  }
+ },
+ {
+  "id": "2023-18-austin",
+  "year": 2023,
+  "round": 18,
+  "name": "United States Grand Prix",
+  "location": "Austin",
+  "date": "2023-10-22",
+  "totalLaps": 56,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.02,
+   "exact": 15,
+   "modelOnlyMae": 0.93
+  }
+ },
+ {
+  "id": "2023-19-mexico-city",
+  "year": 2023,
+  "round": 19,
+  "name": "Mexico City Grand Prix",
+  "location": "Mexico City",
+  "date": "2023-10-29",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 5,
+    "kind": "VSC"
+   },
+   {
+    "lap": 33,
+    "kind": "SC"
+   },
+   {
+    "lap": 35,
+    "kind": "RED"
+   },
+   {
+    "lap": 36,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.009,
+   "exact": 17,
+   "modelOnlyMae": 1.18
+  }
+ },
+ {
+  "id": "2023-20-sao-paulo",
+  "year": 2023,
+  "round": 20,
+  "name": "São Paulo Grand Prix",
+  "location": "São Paulo",
+  "date": "2023-11-05",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   },
+   {
+    "lap": 3,
+    "kind": "RED"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.008,
+   "exact": 14,
+   "modelOnlyMae": 1.29
+  }
+ },
+ {
+  "id": "2023-21-las-vegas",
+  "year": 2023,
+  "round": 21,
+  "name": "Las Vegas Grand Prix",
+  "location": "Las Vegas",
+  "date": "2023-11-19",
+  "totalLaps": 50,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   },
+   {
+    "lap": 4,
+    "kind": "SC"
+   },
+   {
+    "lap": 26,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.046,
+   "exact": 19,
+   "modelOnlyMae": 0.95
+  }
+ },
+ {
+  "id": "2023-22-yas-island",
+  "year": 2023,
+  "round": 22,
+  "name": "Abu Dhabi Grand Prix",
+  "location": "Yas Island",
+  "date": "2023-11-26",
+  "totalLaps": 58,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "AlphaTauri",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Alfa Romeo",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.059,
+   "exact": 20,
+   "modelOnlyMae": 1.1
+  }
+ },
+ {
+  "id": "2024-01-sakhir",
+  "year": 2024,
+  "round": 1,
+  "name": "Bahrain Grand Prix",
+  "location": "Sakhir",
+  "date": "2024-03-02",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.054,
+   "exact": 20,
+   "modelOnlyMae": 1.9
+  }
+ },
+ {
+  "id": "2024-02-jeddah",
+  "year": 2024,
+  "round": 2,
+  "name": "Saudi Arabian Grand Prix",
+  "location": "Jeddah",
+  "date": "2024-03-09",
+  "totalLaps": 50,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 7,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.095,
+   "exact": 18,
+   "modelOnlyMae": 1.11
+  }
+ },
+ {
+  "id": "2024-03-melbourne",
+  "year": 2024,
+  "round": 3,
+  "name": "Australian Grand Prix",
+  "location": "Melbourne",
+  "date": "2024-03-24",
+  "totalLaps": 58,
+  "teams": [
+   "Red Bull Racing",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "SAI",
+  "neutral": [
+   {
+    "lap": 17,
+    "kind": "VSC"
+   },
+   {
+    "lap": 58,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.144,
+   "exact": 17,
+   "modelOnlyMae": 1.18
+  }
+ },
+ {
+  "id": "2024-04-suzuka",
+  "year": 2024,
+  "round": 4,
+  "name": "Japanese Grand Prix",
+  "location": "Suzuka",
+  "date": "2024-04-07",
+  "totalLaps": 53,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   },
+   {
+    "lap": 2,
+    "kind": "RED"
+   },
+   {
+    "lap": 3,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.044,
+   "exact": 17,
+   "modelOnlyMae": 1.29
+  }
+ },
+ {
+  "id": "2024-05-shanghai",
+  "year": 2024,
+  "round": 5,
+  "name": "Chinese Grand Prix",
+  "location": "Shanghai",
+  "date": "2024-04-21",
+  "totalLaps": 56,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 22,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.056,
+   "exact": 17,
+   "modelOnlyMae": 1.29
+  }
+ },
+ {
+  "id": "2024-06-miami",
+  "year": 2024,
+  "round": 6,
+  "name": "Miami Grand Prix",
+  "location": "Miami",
+  "date": "2024-05-05",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 23,
+    "kind": "VSC"
+   },
+   {
+    "lap": 29,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.179,
+   "exact": 19,
+   "modelOnlyMae": 1.05
+  }
+ },
+ {
+  "id": "2024-07-imola",
+  "year": 2024,
+  "round": 7,
+  "name": "Emilia Romagna Grand Prix",
+  "location": "Imola",
+  "date": "2024-05-19",
+  "totalLaps": 63,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.051,
+   "exact": 19,
+   "modelOnlyMae": 1.26
+  }
+ },
+ {
+  "id": "2024-08-monaco",
+  "year": 2024,
+  "round": 8,
+  "name": "Monaco Grand Prix",
+  "location": "Monaco",
+  "date": "2024-05-26",
+  "totalLaps": 78,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "LEC",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "RED"
+   },
+   {
+    "lap": 2,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.051,
+   "exact": 16,
+   "modelOnlyMae": 0.25
+  }
+ },
+ {
+  "id": "2024-09-montreal",
+  "year": 2024,
+  "round": 9,
+  "name": "Canadian Grand Prix",
+  "location": "Montréal",
+  "date": "2024-06-09",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 26,
+    "kind": "SC"
+   },
+   {
+    "lap": 54,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.024,
+   "exact": 15,
+   "modelOnlyMae": 0.93
+  }
+ },
+ {
+  "id": "2024-10-barcelona",
+  "year": 2024,
+  "round": 10,
+  "name": "Spanish Grand Prix",
+  "location": "Barcelona",
+  "date": "2024-06-23",
+  "totalLaps": 66,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.024,
+   "exact": 20,
+   "modelOnlyMae": 0.7
+  }
+ },
+ {
+  "id": "2024-11-spielberg",
+  "year": 2024,
+  "round": 11,
+  "name": "Austrian Grand Prix",
+  "location": "Spielberg",
+  "date": "2024-06-30",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "RUS",
+  "neutral": [
+   {
+    "lap": 66,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.038,
+   "exact": 20,
+   "modelOnlyMae": 1.2
+  }
+ },
+ {
+  "id": "2024-12-silverstone",
+  "year": 2024,
+  "round": 12,
+  "name": "British Grand Prix",
+  "location": "Silverstone",
+  "date": "2024-07-07",
+  "totalLaps": 52,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "HAM",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.028,
+   "exact": 18,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2024-13-budapest",
+  "year": 2024,
+  "round": 13,
+  "name": "Hungarian Grand Prix",
+  "location": "Budapest",
+  "date": "2024-07-21",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "PIA",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.045,
+   "exact": 19,
+   "modelOnlyMae": 0.53
+  }
+ },
+ {
+  "id": "2024-14-spa-francorchamps",
+  "year": 2024,
+  "round": 14,
+  "name": "Belgian Grand Prix",
+  "location": "Spa-Francorchamps",
+  "date": "2024-07-28",
+  "totalLaps": 44,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "HAM",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.037,
+   "exact": 18,
+   "modelOnlyMae": 1.33
+  }
+ },
+ {
+  "id": "2024-15-zandvoort",
+  "year": 2024,
+  "round": 15,
+  "name": "Dutch Grand Prix",
+  "location": "Zandvoort",
+  "date": "2024-08-25",
+  "totalLaps": 72,
+  "teams": [
+   "Red Bull Racing",
+   "Williams",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "NOR",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.028,
+   "exact": 20,
+   "modelOnlyMae": 0.6
+  }
+ },
+ {
+  "id": "2024-16-monza",
+  "year": 2024,
+  "round": 16,
+  "name": "Italian Grand Prix",
+  "location": "Monza",
+  "date": "2024-09-01",
+  "totalLaps": 53,
+  "teams": [
+   "Red Bull Racing",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "LEC",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.083,
+   "exact": 19,
+   "modelOnlyMae": 0.63
+  }
+ },
+ {
+  "id": "2024-17-baku",
+  "year": 2024,
+  "round": 17,
+  "name": "Azerbaijan Grand Prix",
+  "location": "Baku",
+  "date": "2024-09-15",
+  "totalLaps": 51,
+  "teams": [
+   "Red Bull Racing",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Kick Sauber",
+   "Haas F1 Team",
+   "Mercedes"
+  ],
+  "winner": "PIA",
+  "neutral": [
+   {
+    "lap": 51,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.085,
+   "exact": 19,
+   "modelOnlyMae": 1.05
+  }
+ },
+ {
+  "id": "2024-18-marina-bay",
+  "year": 2024,
+  "round": 18,
+  "name": "Singapore Grand Prix",
+  "location": "Marina Bay",
+  "date": "2024-09-22",
+  "totalLaps": 62,
+  "teams": [
+   "Red Bull Racing",
+   "RB",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "NOR",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.041,
+   "exact": 19,
+   "modelOnlyMae": 1.47
+  }
+ },
+ {
+  "id": "2024-19-austin",
+  "year": 2024,
+  "round": 19,
+  "name": "United States Grand Prix",
+  "location": "Austin",
+  "date": "2024-10-20",
+  "totalLaps": 56,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "RB",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "LEC",
+  "neutral": [
+   {
+    "lap": 3,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.032,
+   "exact": 19,
+   "modelOnlyMae": 0.53
+  }
+ },
+ {
+  "id": "2024-20-mexico-city",
+  "year": 2024,
+  "round": 20,
+  "name": "Mexico City Grand Prix",
+  "location": "Mexico City",
+  "date": "2024-10-27",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "RB",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "SAI",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.045,
+   "exact": 17,
+   "modelOnlyMae": 0.82
+  }
+ },
+ {
+  "id": "2024-21-sao-paulo",
+  "year": 2024,
+  "round": 21,
+  "name": "São Paulo Grand Prix",
+  "location": "São Paulo",
+  "date": "2024-11-03",
+  "totalLaps": 69,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "RB",
+   "Williams",
+   "Kick Sauber",
+   "Haas F1 Team",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 28,
+    "kind": "VSC"
+   },
+   {
+    "lap": 30,
+    "kind": "SC"
+   },
+   {
+    "lap": 33,
+    "kind": "RED"
+   },
+   {
+    "lap": 40,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.063,
+   "exact": 15,
+   "modelOnlyMae": 5.2
+  }
+ },
+ {
+  "id": "2024-22-las-vegas",
+  "year": 2024,
+  "round": 22,
+  "name": "Las Vegas Grand Prix",
+  "location": "Las Vegas",
+  "date": "2024-11-24",
+  "totalLaps": 50,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "RB",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "RUS",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.069,
+   "exact": 18,
+   "modelOnlyMae": 1.33
+  }
+ },
+ {
+  "id": "2024-23-lusail",
+  "year": 2024,
+  "round": 23,
+  "name": "Qatar Grand Prix",
+  "location": "Lusail",
+  "date": "2024-12-01",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "RB",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   },
+   {
+    "lap": 36,
+    "kind": "SC"
+   },
+   {
+    "lap": 40,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.028,
+   "exact": 15,
+   "modelOnlyMae": 1.47
+  }
+ },
+ {
+  "id": "2024-24-yas-island",
+  "year": 2024,
+  "round": 24,
+  "name": "Abu Dhabi Grand Prix",
+  "location": "Yas Island",
+  "date": "2024-12-08",
+  "totalLaps": 58,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Alpine",
+   "Aston Martin",
+   "Ferrari",
+   "Haas F1 Team",
+   "RB",
+   "Williams",
+   "Kick Sauber",
+   "Mercedes"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.06,
+   "exact": 17,
+   "modelOnlyMae": 0.82
+  }
+ },
+ {
+  "id": "2025-01-melbourne",
+  "year": 2025,
+  "round": 1,
+  "name": "Australian Grand Prix",
+  "location": "Melbourne",
+  "date": "2025-03-16",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   },
+   {
+    "lap": 34,
+    "kind": "SC"
+   },
+   {
+    "lap": 47,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.048,
+   "exact": 14,
+   "modelOnlyMae": 3.57
+  }
+ },
+ {
+  "id": "2025-02-shanghai",
+  "year": 2025,
+  "round": 2,
+  "name": "Chinese Grand Prix",
+  "location": "Shanghai",
+  "date": "2025-03-23",
+  "totalLaps": 56,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.075,
+   "exact": 16,
+   "modelOnlyMae": 0.75
+  }
+ },
+ {
+  "id": "2025-03-suzuka",
+  "year": 2025,
+  "round": 3,
+  "name": "Japanese Grand Prix",
+  "location": "Suzuka",
+  "date": "2025-04-06",
+  "totalLaps": 53,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.057,
+   "exact": 20,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2025-04-sakhir",
+  "year": 2025,
+  "round": 4,
+  "name": "Bahrain Grand Prix",
+  "location": "Sakhir",
+  "date": "2025-04-13",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [
+   {
+    "lap": 32,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.129,
+   "exact": 18,
+   "modelOnlyMae": 1.11
+  }
+ },
+ {
+  "id": "2025-05-jeddah",
+  "year": 2025,
+  "round": 5,
+  "name": "Saudi Arabian Grand Prix",
+  "location": "Jeddah",
+  "date": "2025-04-20",
+  "totalLaps": 50,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.049,
+   "exact": 18,
+   "modelOnlyMae": 0.33
+  }
+ },
+ {
+  "id": "2025-06-miami-gardens",
+  "year": 2025,
+  "round": 6,
+  "name": "Miami Grand Prix",
+  "location": "Miami Gardens",
+  "date": "2025-05-04",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   },
+   {
+    "lap": 29,
+    "kind": "VSC"
+   },
+   {
+    "lap": 33,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.063,
+   "exact": 16,
+   "modelOnlyMae": 1.5
+  }
+ },
+ {
+  "id": "2025-07-imola",
+  "year": 2025,
+  "round": 7,
+  "name": "Emilia Romagna Grand Prix",
+  "location": "Imola",
+  "date": "2025-05-18",
+  "totalLaps": 63,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 29,
+    "kind": "VSC"
+   },
+   {
+    "lap": 46,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.057,
+   "exact": 18,
+   "modelOnlyMae": 2
+  }
+ },
+ {
+  "id": "2025-08-monaco",
+  "year": 2025,
+  "round": 8,
+  "name": "Monaco Grand Prix",
+  "location": "Monaco",
+  "date": "2025-05-25",
+  "totalLaps": 78,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.034,
+   "exact": 18,
+   "modelOnlyMae": 1.67
+  }
+ },
+ {
+  "id": "2025-09-barcelona",
+  "year": 2025,
+  "round": 9,
+  "name": "Spanish Grand Prix",
+  "location": "Barcelona",
+  "date": "2025-06-01",
+  "totalLaps": 66,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [
+   {
+    "lap": 55,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.158,
+   "exact": 17,
+   "modelOnlyMae": 1.53
+  }
+ },
+ {
+  "id": "2025-10-montreal",
+  "year": 2025,
+  "round": 10,
+  "name": "Canadian Grand Prix",
+  "location": "Montréal",
+  "date": "2025-06-15",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "RUS",
+  "neutral": [
+   {
+    "lap": 67,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.066,
+   "exact": 18,
+   "modelOnlyMae": 0.89
+  }
+ },
+ {
+  "id": "2025-11-spielberg",
+  "year": 2025,
+  "round": 11,
+  "name": "Austrian Grand Prix",
+  "location": "Spielberg",
+  "date": "2025-06-29",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.028,
+   "exact": 16,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2025-12-silverstone",
+  "year": 2025,
+  "round": 12,
+  "name": "British Grand Prix",
+  "location": "Silverstone",
+  "date": "2025-07-06",
+  "totalLaps": 52,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   },
+   {
+    "lap": 6,
+    "kind": "VSC"
+   },
+   {
+    "lap": 14,
+    "kind": "SC"
+   },
+   {
+    "lap": 19,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.052,
+   "exact": 15,
+   "modelOnlyMae": 3.47
+  }
+ },
+ {
+  "id": "2025-13-spa-francorchamps",
+  "year": 2025,
+  "round": 13,
+  "name": "Belgian Grand Prix",
+  "location": "Spa-Francorchamps",
+  "date": "2025-07-27",
+  "totalLaps": 44,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.117,
+   "exact": 20,
+   "modelOnlyMae": 1.1
+  }
+ },
+ {
+  "id": "2025-14-budapest",
+  "year": 2025,
+  "round": 14,
+  "name": "Hungarian Grand Prix",
+  "location": "Budapest",
+  "date": "2025-08-03",
+  "totalLaps": 70,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.078,
+   "exact": 19,
+   "modelOnlyMae": 1.16
+  }
+ },
+ {
+  "id": "2025-15-zandvoort",
+  "year": 2025,
+  "round": 15,
+  "name": "Dutch Grand Prix",
+  "location": "Zandvoort",
+  "date": "2025-08-31",
+  "totalLaps": 72,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "PIA",
+  "neutral": [
+   {
+    "lap": 23,
+    "kind": "SC"
+   },
+   {
+    "lap": 31,
+    "kind": "VSC"
+   },
+   {
+    "lap": 53,
+    "kind": "SC"
+   },
+   {
+    "lap": 65,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.077,
+   "exact": 18,
+   "modelOnlyMae": 1.89
+  }
+ },
+ {
+  "id": "2025-16-monza",
+  "year": 2025,
+  "round": 16,
+  "name": "Italian Grand Prix",
+  "location": "Monza",
+  "date": "2025-09-07",
+  "totalLaps": 53,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.058,
+   "exact": 18,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2025-17-baku",
+  "year": 2025,
+  "round": 17,
+  "name": "Azerbaijan Grand Prix",
+  "location": "Baku",
+  "date": "2025-09-21",
+  "totalLaps": 51,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 1,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.041,
+   "exact": 19,
+   "modelOnlyMae": 1.16
+  }
+ },
+ {
+  "id": "2025-18-marina-bay",
+  "year": 2025,
+  "round": 18,
+  "name": "Singapore Grand Prix",
+  "location": "Marina Bay",
+  "date": "2025-10-05",
+  "totalLaps": 62,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "RUS",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.025,
+   "exact": 20,
+   "modelOnlyMae": 2.3
+  }
+ },
+ {
+  "id": "2025-19-austin",
+  "year": 2025,
+  "round": 19,
+  "name": "United States Grand Prix",
+  "location": "Austin",
+  "date": "2025-10-19",
+  "totalLaps": 56,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 7,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.095,
+   "exact": 19,
+   "modelOnlyMae": 1.47
+  }
+ },
+ {
+  "id": "2025-20-mexico-city",
+  "year": 2025,
+  "round": 20,
+  "name": "Mexico City Grand Prix",
+  "location": "Mexico City",
+  "date": "2025-10-26",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 71,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.079,
+   "exact": 17,
+   "modelOnlyMae": 0.94
+  }
+ },
+ {
+  "id": "2025-21-sao-paulo",
+  "year": 2025,
+  "round": 21,
+  "name": "São Paulo Grand Prix",
+  "location": "São Paulo",
+  "date": "2025-11-09",
+  "totalLaps": 71,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "SC"
+   },
+   {
+    "lap": 7,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.155,
+   "exact": 17,
+   "modelOnlyMae": 2.71
+  }
+ },
+ {
+  "id": "2025-22-las-vegas",
+  "year": 2025,
+  "round": 22,
+  "name": "Las Vegas Grand Prix",
+  "location": "Las Vegas",
+  "date": "2025-11-23",
+  "totalLaps": 50,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   },
+   {
+    "lap": 16,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.094,
+   "exact": 15,
+   "modelOnlyMae": 1.33
+  }
+ },
+ {
+  "id": "2025-23-lusail",
+  "year": 2025,
+  "round": 23,
+  "name": "Qatar Grand Prix",
+  "location": "Lusail",
+  "date": "2025-11-30",
+  "totalLaps": 57,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 7,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.042,
+   "exact": 18,
+   "modelOnlyMae": 0.78
+  }
+ },
+ {
+  "id": "2025-24-yas-island",
+  "year": 2025,
+  "round": 24,
+  "name": "Abu Dhabi Grand Prix",
+  "location": "Yas Island",
+  "date": "2025-12-07",
+  "totalLaps": 58,
+  "teams": [
+   "Red Bull Racing",
+   "McLaren",
+   "Kick Sauber",
+   "Racing Bulls",
+   "Alpine",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.089,
+   "exact": 20,
+   "modelOnlyMae": 2.3
+  }
+ },
+ {
   "id": "2026-01-melbourne",
+  "year": 2026,
   "round": 1,
   "name": "Australian Grand Prix",
   "location": "Melbourne",
@@ -43,6 +2479,7 @@
  },
  {
   "id": "2026-02-shanghai",
+  "year": 2026,
   "round": 2,
   "name": "Chinese Grand Prix",
   "location": "Shanghai",
@@ -77,6 +2514,7 @@
  },
  {
   "id": "2026-03-suzuka",
+  "year": 2026,
   "round": 3,
   "name": "Japanese Grand Prix",
   "location": "Suzuka",
@@ -111,6 +2549,7 @@
  },
  {
   "id": "2026-04-miami-gardens",
+  "year": 2026,
   "round": 4,
   "name": "Miami Grand Prix",
   "location": "Miami Gardens",
@@ -145,6 +2584,7 @@
  },
  {
   "id": "2026-05-montreal",
+  "year": 2026,
   "round": 5,
   "name": "Canadian Grand Prix",
   "location": "Montréal",
@@ -187,6 +2627,7 @@
  },
  {
   "id": "2026-06-monte-carlo",
+  "year": 2026,
   "round": 6,
   "name": "Monaco Grand Prix",
   "location": "Monte Carlo",
@@ -218,13 +2659,14 @@
   ],
   "calibration": {
    "positionMae": 0,
-   "gapMedian": 0.258,
+   "gapMedian": 0.016,
    "exact": 16,
    "modelOnlyMae": 1.13
   }
  },
  {
   "id": "2026-07-barcelona",
+  "year": 2026,
   "round": 7,
   "name": "Barcelona Grand Prix",
   "location": "Barcelona",
@@ -263,6 +2705,7 @@
  },
  {
   "id": "2026-08-spielberg",
+  "year": 2026,
   "round": 8,
   "name": "Austrian Grand Prix",
   "location": "Spielberg",
@@ -301,6 +2744,7 @@
  },
  {
   "id": "2026-09-silverstone",
+  "year": 2026,
   "round": 9,
   "name": "British Grand Prix",
   "location": "Silverstone",
@@ -343,6 +2787,7 @@
  },
  {
   "id": "2026-10-spa-francorchamps",
+  "year": 2026,
   "round": 10,
   "name": "Belgian Grand Prix",
   "location": "Spa-Francorchamps",
@@ -385,6 +2830,7 @@
  },
  {
   "id": "2026-11-budapest",
+  "year": 2026,
   "round": 11,
   "name": "Hungarian Grand Prix",
   "location": "Budapest",
@@ -419,6 +2865,7 @@
  },
  {
   "id": "2026-12-zandvoort",
+  "year": 2026,
   "round": 12,
   "name": "Dutch Grand Prix",
   "location": "Zandvoort",
@@ -469,6 +2916,7 @@
  },
  {
   "id": "2026-13-monza",
+  "year": 2026,
   "round": 13,
   "name": "Italian Grand Prix",
   "location": "Monza",
@@ -510,11 +2958,12 @@
    "positionMae": 0,
    "gapMedian": 0.04,
    "exact": 19,
-   "modelOnlyMae": 0.95
+   "modelOnlyMae": 0.84
   }
  },
  {
   "id": "2026-14-madrid",
+  "year": 2026,
   "round": 14,
   "name": "Spanish Grand Prix",
   "location": "Madrid",
@@ -549,6 +2998,7 @@
  },
  {
   "id": "2026-15-baku",
+  "year": 2026,
   "round": 15,
   "name": "Azerbaijan Grand Prix",
   "location": "Baku",
@@ -576,13 +3026,14 @@
   ],
   "calibration": {
    "positionMae": 0,
-   "gapMedian": 0.152,
+   "gapMedian": 0.058,
    "exact": 16,
    "modelOnlyMae": 2.13
   }
  },
  {
   "id": "2026-16-kuala-lumpur",
+  "year": 2026,
   "round": 16,
   "name": "Bahrain Grand Prix",
   "location": "Kuala Lumpur",
@@ -621,6 +3072,7 @@
  },
  {
   "id": "2026-17-marina-bay",
+  "year": 2026,
   "round": 17,
   "name": "Singapore Grand Prix",
   "location": "Marina Bay",
@@ -659,6 +3111,7 @@
  },
  {
   "id": "2026-18-austin",
+  "year": 2026,
   "round": 18,
   "name": "United States Grand Prix",
   "location": "Austin",
@@ -693,6 +3146,7 @@
  },
  {
   "id": "2026-19-mexico-city",
+  "year": 2026,
   "round": 19,
   "name": "Mexico City Grand Prix",
   "location": "Mexico City",
@@ -736,13 +3190,14 @@
   ],
   "calibration": {
    "positionMae": 0,
-   "gapMedian": 0.083,
+   "gapMedian": 0.133,
    "exact": 17,
    "modelOnlyMae": 1.76
   }
  },
  {
   "id": "2026-20-sao-paulo",
+  "year": 2026,
   "round": 20,
   "name": "São Paulo Grand Prix",
   "location": "São Paulo",
@@ -772,6 +3227,7 @@
  },
  {
   "id": "2026-21-las-vegas",
+  "year": 2026,
   "round": 21,
   "name": "Las Vegas Grand Prix",
   "location": "Las Vegas",
@@ -806,6 +3262,7 @@
  },
  {
   "id": "2026-22-lusail",
+  "year": 2026,
   "round": 22,
   "name": "Qatar Grand Prix",
   "location": "Lusail",
@@ -840,6 +3297,7 @@
  },
  {
   "id": "2026-23-yas-marina",
+  "year": 2026,
   "round": 23,
   "name": "Abu Dhabi Grand Prix",
   "location": "Yas Marina",

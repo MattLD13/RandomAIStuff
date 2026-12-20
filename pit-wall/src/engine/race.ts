@@ -1,18 +1,11 @@
 import type { Compound, LapStatus, RaceBundle } from '../data/types';
 import { isDry, pointsFor } from '../data/types';
-import { aiDecide } from './ai';
+import { aiDecide, legalizePlan } from './ai';
 import { WEAR_SCALE, lapModel, residualFor, type RaceContext, type SimKind } from './context';
 import { ageTyre, cliffPenalty, compoundModel, freshTyre, type TyreState } from './model';
 import { rand, randn, randRange } from './rng';
-import {
-  COMPOUND_PENALTY,
-  SET_LIMIT_PENALTY,
-  bestSet,
-  compoundRuleMet,
-  coverRealStints,
-  raceInventory,
-  type TyreSet,
-} from './rules';
+import { RULE_PENALTY, applyReverseGrid, circuitSlug, realRules, ruleProblems, withWhatIf, type Rules, type WhatIf } from './regs';
+import { SET_LIMIT_PENALTY, bestSet, coverRealStints, raceInventory, type TyreSet } from './rules';
 
 // The race: every car is an agent. Lap by lap, each car's free lap comes from the model plus its
 // real residual; then cars interact (held up below the overtake threshold, tow, dirty air,
@@ -70,6 +63,8 @@ export interface CarState {
   setId: string;
   /** Laps on the current set including laps before this stint (quali, earlier stints). */
   setAge: number;
+  /** Laps on this set that count toward the per-set limit (setAge, or race laps only in 2023). */
+  setLimitLaps: number;
   stints: SimStint[];
   stops: number;
   pace: number;
@@ -107,11 +102,13 @@ export interface ResultRow {
   d: number;
   pos: number;
   laps: number;
-  status: 'FIN' | 'DNF';
+  status: 'FIN' | 'DNF' | 'DSQ';
   time: number | null;
   gap: number | null;
   lapsDown: number;
   penalty: number;
+  /** Took the fastest-lap point. */
+  fastestLap?: boolean;
   points: number;
 }
 
@@ -131,6 +128,8 @@ export interface RaceState {
   result: ResultRow[] | null;
   /** Grid slot by driver for this race. */
   gridSlot: Record<number, number>;
+  /** The sporting rules this race runs under (real season rules plus any what-ifs). */
+  rules: Rules;
   options: RaceOptions;
 }
 
@@ -156,6 +155,8 @@ export interface RaceSetup {
   qualiPart?: Record<number, 1 | 2 | 3>;
   /** Player cars driven by the AI agent (drills, after the decisions). */
   autopilot?: number[];
+  /** What-if rule changes for this race (on top of the season's real rules). */
+  whatIf?: WhatIf[];
   options?: Partial<RaceOptions>;
 }
 
@@ -176,7 +177,8 @@ export function createRace(ctx: RaceContext, setup: RaceSetup): RaceState {
   const b = ctx.bundle;
   const playerTeam = setup.playerTeam ?? null;
   const playerDrivers = playerTeam ? b.drivers.filter((x) => x.team === playerTeam).map((x) => x.number) : [];
-  const grid = (setup.grid ?? b.grid).filter((d) => b.retirements[d] !== 0 && ctx.drivers.includes(d));
+  const rules = withWhatIf(realRules(b.year, circuitSlug(b.circuit)), setup.whatIf ?? [], ctx.N);
+  const grid = applyReverseGrid(setup.grid ?? b.grid, rules.reverseTop).filter((d) => b.retirements[d] !== 0 && ctx.drivers.includes(d));
   const cars: Record<number, CarState> = {};
   for (const info of b.drivers) {
     const d = info.number;
@@ -210,6 +212,7 @@ export function createRace(ctx: RaceContext, setup: RaceSetup): RaceState {
       tyre: freshTyre(b.model, compound, set.age),
       setId: set.id,
       setAge: set.age,
+      setLimitLaps: rules.setLimitRaceLapsOnly ? 0 : set.age,
       stints: [{ compound, startLap: 1, endLap: null, ageAtStart: set.age, setId: set.id }],
       stops: 0,
       pace: 0,
@@ -231,6 +234,8 @@ export function createRace(ctx: RaceContext, setup: RaceSetup): RaceState {
       history: [],
     };
     if (player && setup.autopilot?.includes(d)) cars[d].plan = plan;
+    // Under what-if rules the real plan may be illegal: the strategist re-plans before the start.
+    if (rules.whatIf.length && (!player || cars[d].autopilot)) legalizePlan(ctx, cars[d], rules);
   }
   const gridSlot = Object.fromEntries(grid.map((d, i) => [d, i]));
   const order = [...grid, ...ctx.drivers.filter((d) => !grid.includes(d))];
@@ -248,6 +253,7 @@ export function createRace(ctx: RaceContext, setup: RaceSetup): RaceState {
     finished: false,
     result: null,
     gridSlot,
+    rules,
     options: { ...DEFAULT_OPTIONS, ...(setup.options ?? {}) },
   };
 }
@@ -472,15 +478,16 @@ export function stepLap(ctx: RaceContext, prev: RaceState, commands: Command[] =
     car.history.push({ lap: L, t, cum: w.end, pos: i + 1, compound: car.tyre.compound, age: car.setAge, kind: w.kind, pace: w.pace });
     car.tyre = ageTyre(b.model, car.tyre, w.pace, WEAR_SCALE[status]);
     car.setAge += 1;
+    car.setLimitLaps += 1;
     car.pittedLast = false;
 
     // Per-set lap limit (Qatar).
-    const lim = b.track.maxLapsPerSet;
-    if (lim && car.setAge > lim && !car.setLimitBroken) {
+    const lim = s.rules.maxLapsPerSet;
+    if (lim && car.setLimitLaps > lim && !car.setLimitBroken) {
       car.setLimitBroken = true;
       car.penalties.push({ secs: SET_LIMIT_PENALTY, why: `set over the ${lim}-lap limit` });
       if (car.player) ev({ kind: 'warning', d: car.d, text: `${car.code} has run a set past the ${lim}-lap limit: ${SET_LIMIT_PENALTY} s penalty.`, important: true });
-    } else if (lim && car.player && car.setAge === lim - 3) {
+    } else if (lim && car.player && car.setLimitLaps === lim - 3) {
       ev({ kind: 'engineer', d: car.d, text: `${car.code}: 3 laps left on this set before the ${lim}-lap limit.`, important: true });
     }
 
@@ -513,6 +520,7 @@ export function stepLap(ctx: RaceContext, prev: RaceState, commands: Command[] =
         car.tyre = freshTyre(b.model, c, set.age);
         car.setId = set.id;
         car.setAge = set.age;
+        car.setLimitLaps = s.rules.setLimitRaceLapsOnly ? 0 : set.age;
         if (status !== 'RED') car.stops += 1;
         const others = s.playerDrivers.length && !car.player;
         if (others) {
@@ -551,8 +559,9 @@ export function stepLap(ctx: RaceContext, prev: RaceState, commands: Command[] =
     const car = s.cars[d];
     if (car.retired || car.autopilot) continue;
     const left = s.N - L;
-    if (!compoundRuleMet(car.stints) && (left === 10 || left === 5 || left === 2))
-      ev({ kind: 'warning', d, text: `${car.code} has not used a second dry compound: ${left} laps left (${COMPOUND_PENALTY} s penalty at the flag).`, important: true });
+    const probs = ruleProblems(s.rules, car.stints);
+    if (probs.length && (left === 10 || left === 5 || left === 2))
+      ev({ kind: 'warning', d, text: `${car.code} ${probs.join(' and ')}: ${left} laps left (${RULE_PENALTY} s penalty at the flag).`, important: true });
   }
 
   if (L >= s.N) finish(ctx, s, leaderEnd);
@@ -723,7 +732,10 @@ function finish(ctx: RaceContext, s: RaceState, leaderTime: number) {
         time = h.cum;
       }
     }
-    if (!car.retired && !compoundRuleMet(car.stints)) car.penalties.push({ secs: COMPOUND_PENALTY, why: 'did not use two dry compounds' });
+    // An AI car still on its real plan was legal in reality: a shortfall here is a gap in the
+    // timing data (OpenF1 misses some same-compound stops, Monaco 2025), not a broken rule.
+    const realPlan = !car.player && !car.deviated;
+    if (!car.retired && !realPlan) for (const why of ruleProblems(s.rules, car.stints)) car.penalties.push({ secs: RULE_PENALTY, why });
     const real = b.timePenalties?.[car.d];
     if (real && !car.retired) car.penalties.push({ secs: real, why: 'real time penalty' });
     const pen = car.penalties.reduce((a, p) => a + p.secs, 0);
@@ -742,7 +754,11 @@ function finish(ctx: RaceContext, s: RaceState, leaderTime: number) {
   // Classified (90% of the distance) first, then by laps and the time of the last crossing,
   // whether the car finished or retired.
   const minLaps = Math.floor(s.N * 0.9);
+  // A real disqualification (underweight, plank, fuel) stands whatever the strategy: the car
+  // races, then is excluded at the end.
+  for (const r of rows) if (b.classification.find((c) => c.driver === r.d)?.status === 'DSQ') r.status = 'DSQ';
   rows.sort((a, b2) => {
+    if ((a.status === 'DSQ') !== (b2.status === 'DSQ')) return a.status === 'DSQ' ? 1 : -1;
     const ca = a.laps >= minLaps;
     const cb = b2.laps >= minLaps;
     if (ca !== cb) return ca ? -1 : 1;
@@ -753,8 +769,18 @@ function finish(ctx: RaceContext, s: RaceState, leaderTime: number) {
   rows.forEach((r, i) => {
     r.pos = i + 1;
     r.gap = r.status === 'FIN' && r.lapsDown === 0 ? r.time! - win : null;
-    r.points = pointsFor(r.pos);
+    r.points = r.status === 'DSQ' ? 0 : pointsFor(r.pos);
   });
+  // Fastest lap point (2019 to 2024, or as a what-if): fastest green lap, top ten finishers only.
+  if (s.rules.fastestLapPoint) {
+    let fl: CarState | null = null;
+    for (const c of Object.values(s.cars)) if (c.best != null && (!fl || c.best < fl.best!)) fl = c;
+    const row = fl && rows.find((r) => r.d === fl!.d);
+    if (row && row.pos <= 10 && row.status === 'FIN') {
+      row.points += 1;
+      row.fastestLap = true;
+    }
+  }
   s.result = rows;
   s.events.push({ lap: s.N, kind: 'control', text: `CHEQUERED FLAG: ${s.cars[rows[0].d].code} wins`, important: true });
 }

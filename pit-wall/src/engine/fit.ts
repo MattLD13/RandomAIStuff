@@ -15,6 +15,15 @@ export interface FitInput {
   status: LapStatus[];
   wetness: number[];
   track: TrackConfig;
+  /** This circuit's fitted wear and offsets from earlier seasons, used as the prior when given. */
+  trackPrior?: TrackPrior;
+}
+
+export interface TrackPrior {
+  wear: Partial<Record<Compound, number>>;
+  offset: Partial<Record<Compound, number>>;
+  /** Earlier races it comes from. */
+  races: string[];
 }
 
 export interface LapRef {
@@ -96,7 +105,7 @@ export function fitModel(input: FitInput): FittedModel {
   const wear: Record<string, number> = {};
   for (const c of DRY) {
     const s = slopes[c];
-    const prior = WEAR_PRIOR[c as 'SOFT'];
+    const prior = input.trackPrior?.wear[c] ?? WEAR_PRIOR[c as 'SOFT'];
     const r = s && s.v.length >= 2 ? weightedMedian(s.v, s.w) : null;
     raw[c] = { wear: r == null ? null : round3(r), offset: null, n: s?.v.length ?? 0 };
     wear[c] = r == null ? prior : 0.5 * r + 0.5 * prior;
@@ -130,7 +139,8 @@ export function fitModel(input: FitInput): FittedModel {
     }
     const r = diffs.length >= 3 ? median(diffs) : null;
     raw[c]!.offset = r == null ? null : round3(r);
-    offset[c] = r == null ? OFFSET_PRIOR[c] : 0.5 * r + 0.5 * OFFSET_PRIOR[c];
+    const op = input.trackPrior?.offset[c] ?? OFFSET_PRIOR[c];
+    offset[c] = r == null ? op : 0.5 * r + 0.5 * op;
   }
   // Chain Soft <-> Hard when nobody ran the Medium.
   if (raw.SOFT!.offset == null && raw.HARD!.offset == null) {
@@ -261,6 +271,6 @@ export function fitModel(input: FitInput): FittedModel {
     warmup,
     scLap: round3(Number.isFinite(sc) ? sc : fieldMedian * 1.4),
     vscLap: round3(Number.isFinite(vsc) ? vsc : fieldMedian * 1.3),
-    fit: { cleanLaps: clean.length, raw },
+    fit: { cleanLaps: clean.length, raw, priorFrom: input.trackPrior?.races ?? [] },
   };
 }

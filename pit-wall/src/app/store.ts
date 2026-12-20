@@ -1,3 +1,4 @@
+import type { WhatIf } from '../engine/regs';
 // IndexedDB: saved races (paused and resumable) and personal bests for drills.
 
 import type { Compound } from '../data/types';
@@ -18,6 +19,10 @@ export interface SavedGame {
   drillId?: string;
   calls?: number;
   windowClosed?: boolean;
+  /** Date of the daily drill this attempt counts for. */
+  daily?: string;
+  /** What-if rules for a weekend. */
+  whatIf?: WhatIf[];
   updatedAt: number;
   label: string;
 }
@@ -27,6 +32,8 @@ export interface DrillBest {
   score: number;
   pointsGained: number;
   positionsGained: number;
+  /** Most stars earned on this drill. */
+  stars: number;
   when: number;
   attempts: number;
 }
@@ -65,11 +72,15 @@ export const listGames = () => tx<SavedGame[]>('saves', 'readonly', (s) => s.get
 
 export const listBests = () => tx<DrillBest[]>('drills', 'readonly', (s) => s.getAll()).catch(() => [] as DrillBest[]);
 
-export async function recordDrill(drillId: string, r: { score: number; pointsGained: number; positionsGained: number }): Promise<{ best: DrillBest; isNew: boolean }> {
+export async function recordDrill(
+  drillId: string,
+  r: { score: number; pointsGained: number; positionsGained: number; stars: number },
+): Promise<{ best: DrillBest; isNew: boolean; prevStars: number }> {
   const prev = await tx<DrillBest | undefined>('drills', 'readonly', (s) => s.get(drillId)).catch(() => undefined);
   const attempts = (prev?.attempts ?? 0) + 1;
   const isNew = !prev || r.score > prev.score;
-  const best: DrillBest = isNew ? { drillId, ...r, when: Date.now(), attempts } : { ...prev!, attempts };
+  const stars = Math.max(prev?.stars ?? 0, r.stars);
+  const best: DrillBest = isNew ? { drillId, ...r, stars, when: Date.now(), attempts } : { ...prev!, stars, attempts };
   await tx('drills', 'readwrite', (s) => s.put(best)).catch(() => undefined);
-  return { best, isNew };
+  return { best, isNew, prevStars: prev?.stars ?? 0 };
 }

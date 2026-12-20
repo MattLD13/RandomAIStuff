@@ -10,7 +10,7 @@
 //   repaired (outlier laps first, then the rest spread over the race) or flagged.
 // - Driver codes come from OpenF1's own acronym and full name, never guessed.
 //
-// Usage: npx tsx scripts/process.ts [--only las-vegas]
+// Usage: npx tsx scripts/process.ts [--only las-vegas | 2024 | 2023-18]
 
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -30,7 +30,9 @@ import type {
   ValidationRow,
 } from '../src/data/types';
 import { pointsFor } from '../src/data/types';
-import { fitModel } from '../src/engine/fit';
+import { fitModel, type TrackPrior } from '../src/engine/fit';
+import { OFFSET_PRIOR, WEAR_PRIOR } from '../src/engine/model';
+import { clamp } from '../src/engine/stats';
 import { median } from '../src/engine/stats';
 import { trackConfig, knownTrack } from '../src/engine/tracks';
 
@@ -74,7 +76,7 @@ interface RawLap {
   is_pit_out_lap: boolean;
 }
 
-async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index: RaceIndexEntry } | null> {
+async function processRace(dirName: string, priorFor: (year: number, circuit: string) => TrackPrior | undefined): Promise<{ bundle: RaceBundle; index: RaceIndexEntry } | null> {
   const dir = join(RAW, dirName);
   const session = await readJson<any>(join(dir, 'session.json'), null);
   if (!session) return null;
@@ -119,16 +121,23 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
   const totalLaps: number = winner?.number_of_laps ?? Math.max(...rawLaps.map((l) => l.lap_number));
 
   // Classification.
+  // Some older results (Austin 2023) leave a post-race DSQ as position null with dsq false,
+  // while running as many laps as classified cars; they also leave points at 0 below the winner.
+  const minClassifiedLaps = Math.min(...rawResult.filter((r) => r.position != null).map((r) => r.number_of_laps ?? 0));
   const classification: Classification[] = rawResult
     .filter((r) => nums.includes(r.driver_number))
-    .map((r) => ({
-      driver: r.driver_number,
-      position: r.position ?? null,
-      laps: r.number_of_laps ?? 0,
-      status: r.dsq ? 'DSQ' : r.dns ? 'DNS' : r.dnf ? 'DNF' : 'FIN',
-      gap: typeof r.gap_to_leader === 'number' ? r.gap_to_leader : null,
-      points: r.points ?? pointsFor(r.position),
-    }));
+    .map((r) => {
+      const silentDsq = r.position == null && !r.dsq && !r.dnf && !r.dns && (r.number_of_laps ?? 0) >= minClassifiedLaps;
+      if (silentDsq) notes.push(`#${r.driver_number}: no position but full distance; treated as DSQ`);
+      return {
+        driver: r.driver_number,
+        position: r.position ?? null,
+        laps: r.number_of_laps ?? 0,
+        status: r.dsq || silentDsq ? 'DSQ' : r.dns ? 'DNS' : r.dnf ? 'DNF' : 'FIN',
+        gap: typeof r.gap_to_leader === 'number' ? r.gap_to_leader : null,
+        points: Math.max(r.points ?? 0, pointsFor(r.position)),
+      };
+    });
   const officialTime: Record<number, number> = {};
   for (const r of rawResult) if (typeof r.duration === 'number') officialTime[r.driver_number] = r.duration;
   const lapsDone: Record<number, number> = Object.fromEntries(classification.map((c) => [c.driver, c.laps]));
@@ -148,17 +157,24 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
     if (l1s && l1?.lap_duration && l2s && Math.abs(l1s + l1.lap_duration - l2s) < 1) starts.push(l1s);
   }
   let raceStart = starts.length ? median(starts) : ts(session.race.date_start)!;
-  // Prefer anchoring on the winner's official time when we have it.
-  if (winner && officialTime[winner.driver_number]) {
-    const m = byDriver[winner.driver_number];
-    const lastLap = m?.get(totalLaps);
+  // Prefer anchoring on the official race times: finish timestamp minus official time, the
+  // median over the finishers (one car's last-lap timestamp can be a second off, Singapore 2024).
+  const anchors: number[] = [];
+  for (const c of classification) {
+    if (c.status !== 'FIN' || officialTime[c.driver] == null) continue;
+    const lastLap = byDriver[c.driver]?.get(c.laps);
     const ls = ts(lastLap?.date_start);
-    if (ls && lastLap?.lap_duration) {
-      const finish = ls + lastLap.lap_duration;
-      const anchored = finish - officialTime[winner.driver_number];
-      if (Math.abs(anchored - raceStart) < 15) raceStart = anchored;
-    }
+    if (ls && lastLap?.lap_duration) anchors.push(ls + lastLap.lap_duration - officialTime[c.driver]);
   }
+  if (anchors.length) {
+    const anchored = median(anchors);
+    // With too few lap-2 timestamps (Miami 2025 lost laps 2-25), the fallback is the scheduled
+    // start, minutes before lights out: trust the anchor outright then.
+    if (Math.abs(anchored - raceStart) < 15 || starts.length < 3) raceStart = anchored;
+  }
+
+  // A typical lap for this race (no real lap is under half of it).
+  const typicalLap = median(rawLaps.map((l) => l.lap_duration).filter((x): x is number => x != null && x > 0));
 
   // Two candidate lap series per driver: lap_duration first, or date differences first.
   const buildSeries = (d: number, preferDates: boolean) => {
@@ -204,6 +220,19 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
         t[k - 1] = r3(each);
         filled[k - 1] = true;
       }
+    }
+    // Impossible laps (Suzuka 2024: a 3.3 s lap after the red flag) are timing glitches: the
+    // missing time sits in a neighbouring lap. Move it back, keeping the car's total.
+    for (let L = 1; L <= n; L++) {
+      const v = t[L - 1];
+      if (v == null || v >= 0.5 * typicalLap) continue;
+      const nb = [L - 1, L + 1].filter((j) => j >= 1 && j <= n && t[j - 1] != null).sort((x, y) => t[y - 1]! - t[x - 1]!)[0];
+      const need = typicalLap - v;
+      if (nb == null || t[nb - 1]! - need < 0.5 * typicalLap) continue;
+      t[nb - 1] = r3(t[nb - 1]! - need);
+      t[L - 1] = r3(typicalLap);
+      filled[L - 1] = true;
+      if (!preferDates) notes.push(`#${d} lap ${L}: ${v.toFixed(1)} s timing glitch, ${need.toFixed(1)} s moved back from lap ${nb}`);
     }
     return { t, filled };
   };
@@ -341,8 +370,8 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
     else if (/SAFETY CAR IN THIS LAP/.test(msg) && open.SC != null) {
       periods.push({ kind: 'SC', from: open.SC, to: lapEndAfter(t) });
       delete open.SC;
-    } else if (/^VSC DEPLOYED/.test(msg)) open.VSC = t;
-    else if (/^VSC ENDING/.test(msg) && open.VSC != null) {
+    } else if (/^(VSC|VIRTUAL SAFETY CAR) DEPLOYED/.test(msg)) open.VSC = t;
+    else if (/^(VSC|VIRTUAL SAFETY CAR) ENDING/.test(msg) && open.VSC != null) {
       periods.push({ kind: 'VSC', from: open.VSC, to: t + 10 });
       delete open.VSC;
     } else if (/^RED FLAG/.test(msg)) {
@@ -378,6 +407,8 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
   }
   // One RED lap per suspension: the lap holding most of it. Partial red laps run as SC laps, and
   // the slow restart lap after a red flag runs behind the safety car.
+  // (Melbourne 2023 had three suspensions: pick each one's lap first, then demote the rest.)
+  const redLaps = new Set<number>();
   for (const p of periods.filter((p) => p.kind === 'RED')) {
     let best = -1;
     let most = 0;
@@ -388,9 +419,11 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
         best = L;
       }
     }
-    for (let L = 1; L <= totalLaps; L++) if (status[L - 1] === 'RED' && L !== best) status[L - 1] = 'SC';
-    if (best > 0 && best < totalLaps && fieldMed[best] > 1.25 * median(fieldMed.filter((x, i) => status[i] === 'G'))) status[best] = 'SC';
+    if (best > 0) redLaps.add(best);
   }
+  const greenMed = median(fieldMed.filter((x, i) => status[i] === 'G'));
+  for (let L = 1; L <= totalLaps; L++) if (status[L - 1] === 'RED' && !redLaps.has(L)) status[L - 1] = 'SC';
+  for (const best of redLaps) if (best < totalLaps && !redLaps.has(best + 1) && fieldMed[best] > 1.25 * greenMed) status[best] = 'SC';
 
   // Stints, cleaned so each driver's laps are covered with no overlaps.
   const stints: Record<number, StintInfo[]> = {};
@@ -491,8 +524,9 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
       const isIn = inLaps.has(L);
       const isOut = inLaps.has(L - 1) || !!byDriver[d]?.get(L)?.is_pit_out_lap;
       let k: LapKind;
-      if (L === 1) k = isIn ? 'in' : 'lap1';
-      else if (st === 'RED') k = 'red';
+      // A red flag comes first, even on lap 1 (Monaco 2024: red on lap 1, cars into the pit lane).
+      if (st === 'RED') k = 'red';
+      else if (L === 1) k = isIn ? 'in' : 'lap1';
       else if (isIn && isOut) k = 'inout';
       else if (isIn) k = 'in';
       else if (isOut) k = 'out';
@@ -559,7 +593,8 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
   if (!knownTrack(circuitSlug)) notes.push(`no track config for "${circuitSlug}", defaults used`);
   const track = trackConfig(circuitSlug);
 
-  const model = fitModel({ totalLaps, drivers: nums, laps, stints, pits, status, wetness, track });
+  const trackPrior = priorFor(session.race.year, circuitSlug);
+  const model = fitModel({ totalLaps, drivers: nums, laps, stints, pits, status, wetness, track, trackPrior });
 
   const id = `${session.race.year}-${String(session.round).padStart(2, '0')}-${session.slug}`;
   const name: string = session.meeting?.meeting_name ?? `${session.race.country_name} Grand Prix`;
@@ -602,6 +637,7 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
   const win = drivers.find((d) => d.number === winner?.driver_number);
   const index: RaceIndexEntry = {
     id,
+    year: session.race.year,
     round: session.round,
     name,
     location: bundle.location,
@@ -614,21 +650,71 @@ async function processRace(dirName: string): Promise<{ bundle: RaceBundle; index
   return { bundle, index };
 }
 
+interface PastFit {
+  id: string;
+  year: number;
+  circuit: string;
+  wet: boolean;
+  raw: RaceBundle['model']['fit']['raw'];
+}
+
+/**
+ * This circuit's tyre prior from dry races in earlier seasons: only what those races measured
+ * (not values that were themselves priors), each clamped to 0.3-3x the generic prior, then
+ * blended 50/50 with the generic prior so one odd year (Vegas 2024 graining) cannot run away.
+ * Opt-in (TRACK_PRIOR=1): over 2024-2026 it made model-only finishing orders slightly worse
+ * (26 races worse, 16 better), so the generic prior stays the default.
+ */
+function makePrior(past: Map<string, PastFit>, year: number, circuit: string): TrackPrior | undefined {
+  if (!process.env.TRACK_PRIOR) return undefined;
+  const xs = [...past.values()].filter((p) => p.circuit === circuit && p.year < year && !p.wet);
+  if (!xs.length) return undefined;
+  const wear: TrackPrior['wear'] = {};
+  const offset: TrackPrior['offset'] = {};
+  for (const c of ['SOFT', 'MEDIUM', 'HARD'] as const) {
+    const w = xs.map((p) => p.raw[c]?.wear).filter((v): v is number => v != null).map((v) => clamp(v, 0.3 * WEAR_PRIOR[c], 3 * WEAR_PRIOR[c]));
+    if (w.length) wear[c] = r3(0.5 * WEAR_PRIOR[c] + (0.5 * w.reduce((a, v) => a + v, 0)) / w.length);
+    const o = xs.map((p) => p.raw[c]?.offset).filter((v): v is number => v != null);
+    if (o.length && c !== 'MEDIUM') offset[c] = r3(0.5 * OFFSET_PRIOR[c] + (0.5 * o.reduce((a, v) => a + v, 0)) / o.length);
+  }
+  return { wear, offset, races: xs.map((p) => p.id) };
+}
+
+const pastFit = (b: RaceBundle): PastFit => ({
+  id: b.id,
+  year: b.year,
+  circuit: slugify(b.circuit),
+  wet: b.wetness.reduce((a, w) => a + w, 0) / Math.max(1, b.wetness.length) > 0.15,
+  raw: b.model.fit.raw,
+});
+
 async function main() {
-  const dirs = (await readdir(RAW)).filter((d) => /^\d\d-/.test(d)).sort();
+  // Seasons oldest first, so a race can use earlier seasons at the same circuit as its prior.
+  const seasons = (await readdir(RAW)).filter((d) => /^\d{4}$/.test(d)).sort();
+  const dirs: string[] = [];
+  for (const y of seasons) for (const d of (await readdir(join(RAW, y))).filter((d) => /^\d\d-/.test(d)).sort()) dirs.push(`${y}/${d}`);
   await mkdir(join(OUT, 'races'), { recursive: true });
   const indexFile = join(OUT, 'index.json');
   const prevIndex: RaceIndexEntry[] = await readJson(indexFile, []);
+  const past = new Map<string, PastFit>();
+  for (const e of prevIndex) {
+    const b = await readJson<RaceBundle | null>(join(OUT, 'races', `${e.id}.json`), null);
+    if (b) past.set(b.id, pastFit(b));
+  }
+  const priorFor = (year: number, circuit: string) => makePrior(past, year, circuit);
   const index: RaceIndexEntry[] = [];
   for (const dirName of dirs) {
-    if (only && !dirName.endsWith(only)) {
-      const prev = prevIndex.find((e) => e.id.endsWith(dirName.slice(3)));
+    const [year, dir] = dirName.split('/');
+    const id = `${year}-${dir}`;
+    if (only && !id.includes(only)) {
+      const prev = prevIndex.find((e) => e.id === id);
       if (prev) index.push(prev);
       continue;
     }
-    const res = await processRace(dirName);
+    const res = await processRace(dirName, priorFor);
     if (!res) continue;
     const { bundle, index: entry } = res;
+    past.set(bundle.id, pastFit(bundle));
     const prev = prevIndex.find((e) => e.id === entry.id);
     if (prev?.calibration) entry.calibration = prev.calibration;
     await writeFile(join(OUT, 'races', `${bundle.id}.json`), JSON.stringify(bundle));
@@ -646,7 +732,7 @@ async function main() {
       console.log(`    ${row.action} #${row.driver}: ${row.note}`);
     for (const n of bundle.notes) console.log(`    note: ${n}`);
   }
-  index.sort((a, b) => a.round - b.round);
+  index.sort((a, b) => a.year - b.year || a.round - b.round);
   await writeFile(indexFile, JSON.stringify(index, null, 1));
   console.log(`\n${index.length} races written to public/data/.`);
 }

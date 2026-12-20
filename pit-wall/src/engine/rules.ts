@@ -1,5 +1,6 @@
 import type { Compound, RaceBundle } from '../data/types';
 import { isDry } from '../data/types';
+import { ruleProblems, type Rules } from './regs';
 
 // Sporting rules the strategist has to live with: two dry compounds (unless wet tyres were used),
 // a per-race limit on laps per set (Qatar 2026: 27, quali laps included), and the tyre allocation.
@@ -89,7 +90,8 @@ export function checkBox(opts: {
   compound: Compound;
   lap: number;
   totalLaps: number;
-  maxLapsPerSet?: number;
+  maxLapsPerSet?: number | null;
+  rules?: Rules;
   code: string;
 }): Warning[] {
   const w: Warning[] = [];
@@ -100,16 +102,18 @@ export function checkBox(opts: {
   }
   const after = [...opts.stints, { compound: opts.compound }];
   const remaining = opts.totalLaps - opts.lap;
-  if (!compoundRuleMet(after)) {
-    w.push({
-      level: 'danger',
-      text: `${opts.code} would still need a second dry compound: another stop later or a ${COMPOUND_PENALTY} s penalty.`,
-    });
+  const probs = opts.rules ? ruleProblems(opts.rules, after) : compoundRuleMet(after) ? [] : ['needs a second dry compound'];
+  for (const p of probs) {
+    const what = p.startsWith('needs a second') ? 'a second dry compound' : p.replace('needs ', '');
+    w.push({ level: 'danger', text: `${opts.code} would still need ${what}: another stop later or a ${COMPOUND_PENALTY} s penalty.` });
   }
-  if (opts.maxLapsPerSet && set.age + remaining > opts.maxLapsPerSet) {
+  const counted = opts.rules?.setLimitRaceLapsOnly ? 0 : set.age;
+  if (opts.maxLapsPerSet && counted + remaining > opts.maxLapsPerSet) {
     w.push({
       level: 'warn',
-      text: `Set limit: this ${opts.compound.toLowerCase()} (${set.age} laps old) can only do ${opts.maxLapsPerSet - set.age} more laps; ${remaining} remain.`,
+      text: counted
+        ? `Set limit: this ${opts.compound.toLowerCase()} (${set.age} laps old) can only do ${opts.maxLapsPerSet - counted} more laps; ${remaining} remain.`
+        : `Set limit: a set can do ${opts.maxLapsPerSet} race laps; ${remaining} remain.`,
     });
   }
   if (set.age > 0) w.push({ level: 'info', text: `Best set available is used (${set.age} laps).` });

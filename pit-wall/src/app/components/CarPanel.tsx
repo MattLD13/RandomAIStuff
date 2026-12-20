@@ -4,7 +4,8 @@ import { DRY } from '../../data/types';
 import type { RaceContext } from '../../engine/context';
 import { MODE_DELTA, compoundModel, lapsToCliff } from '../../engine/model';
 import type { RaceState } from '../../engine/race';
-import { checkBox, compoundRuleMet, setsRemaining, type Warning } from '../../engine/rules';
+import { ruleProblems } from '../../engine/regs';
+import { checkBox, setsRemaining, type Warning } from '../../engine/rules';
 import { stintProjection } from '../../engine/strategy';
 import { gap, lapTime, paceLabel } from '../format';
 import { Modal, TeamBar, Tyre } from './bits';
@@ -45,7 +46,8 @@ export function CarPanel(props: {
     normal: lapsToCliff(b.model, car.tyre, MODE_DELTA.normal),
     manage: lapsToCliff(b.model, car.tyre, MODE_DELTA.manage),
   };
-  const ruleOk = compoundRuleMet(car.stints);
+  const ruleProbs = ruleProblems(race.rules, car.stints);
+  const ruleOk = ruleProbs.length === 0;
 
   const box = (c: Compound) => {
     const warnings = checkBox({
@@ -54,7 +56,8 @@ export function CarPanel(props: {
       compound: c,
       lap: L,
       totalLaps: race.N,
-      maxLapsPerSet: b.track.maxLapsPerSet,
+      maxLapsPerSet: race.rules.maxLapsPerSet,
+      rules: race.rules,
       code: car.code,
     });
     if (warnings.some((w) => w.level === 'danger' || w.level === 'warn')) setConfirm({ c, warnings });
@@ -84,7 +87,7 @@ export function CarPanel(props: {
       <div className="car-gaps small">
         <span>{ahead ? `${ahead.code} ${gap(car.cum - ahead.cum)}` : 'Leading'}</span>
         <span>{behind && !behind.retired ? `${behind.code} ${gap(behind.cum - car.cum)}` : ''}</span>
-        <span className={ruleOk ? 'ok' : 'warn'}>{ruleOk ? '2 compounds ✓' : 'needs 2nd compound'}</span>
+        <span className={ruleOk ? 'ok' : 'warn'}>{ruleOk ? 'rules met ✓' : ruleProbs.join(', ')}</span>
       </div>
 
       <div className="cliff-row small">
