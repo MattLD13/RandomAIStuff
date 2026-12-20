@@ -84,6 +84,9 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
   if (L0 > N || car.retired) return [];
   const pace = car.pace;
   const loss = b.model.pitLoss;
+  // Only this lap's status is known: a stop now under the SC/VSC is cheap; later stops assume green.
+  const nowStatus = b.status[L0 - 1] ?? 'G';
+  const lossAt = (k: number) => (k === L0 ? loss * pitLossFactor(nowStatus) : loss);
   const limit = b.track.maxLapsPerSet;
   const comps = DRY.filter((c) => bestSet(car.inv, c));
   const ageOf = (c: Compound) => bestSet(car.inv, c)?.age ?? 0;
@@ -115,7 +118,7 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
       for (let k = L0; k <= N - 1; k++) {
         if (overLimit(curAgeAt(k)) || overLimit(ageOf(c) + N - k)) continue;
         const pen = penaltyFor([c]);
-        const t = curTo(k) + loss + stint(c, k + 1, N) + pen;
+        const t = curTo(k) + lossAt(k) + stint(c, k + 1, N) + pen;
         (byLap[c] ??= [])[k] = t;
         if (t < best.time) best = { time: t, k, c };
       }
@@ -138,7 +141,7 @@ export function projectStrategies(ctx: RaceContext, s: RaceState, d: number): St
         const pen = penaltyFor([c1, c2]);
         for (let k1 = L0; k1 <= N - 3; k1 += 1) {
           if (overLimit(curAgeAt(k1))) continue;
-          const base = curTo(k1) + 2 * loss + pen;
+          const base = curTo(k1) + lossAt(k1) + loss + pen;
           if (base > best.time) continue;
           // Stint 2 prefix from k1+1.
           let t2 = 0;

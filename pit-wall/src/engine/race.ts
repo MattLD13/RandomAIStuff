@@ -393,7 +393,7 @@ export function stepLap(ctx: RaceContext, prev: RaceState, commands: Command[] =
     }
 
     const m = lapModel(ctx, d, L, car.tyre, kind, pace);
-    let { r, real: realResid } = residualFor(ctx, d, L, kind);
+    let { r, real: realResid } = residualFor(ctx, d, L, kind, car.onReal);
     if (s.options.modelOnly && kind !== 'lap1') {
       realResid = false;
       const sd = b.model.residualSd[d] ?? 0.3;
@@ -454,7 +454,7 @@ export function stepLap(ctx: RaceContext, prev: RaceState, commands: Command[] =
   // Resolve the lap.
   const interact = s.options.interactions;
   if (status === 'G' && interact) resolveGreen(ctx, s, work, L, ev);
-  else if ((status === 'SC' || status === 'RED' || status === 'VSC') && interact) resolveNeutral(s, work, status, prevStatus);
+  else if ((status === 'SC' || status === 'RED' || status === 'VSC') && interact) resolveNeutral(ctx, s, work, status, prevStatus, L);
   work.sort((a, b2) => a.end - b2.end);
 
   // Commit.
@@ -655,13 +655,21 @@ function resolveGreen(ctx: RaceContext, s: RaceState, work: Work[], L: number, e
   work.splice(0, work.length, ...placed);
 }
 
-function resolveNeutral(s: RaceState, work: Work[], status: LapStatus, prevStatus: LapStatus) {
+function resolveNeutral(ctx: RaceContext, s: RaceState, work: Work[], status: LapStatus, prevStatus: LapStatus, L: number) {
   // No passing under SC/VSC/red except through the pit lane. Under the SC the queue closes up:
   // each car's gap to the car ahead shrinks toward 0.8 s.
   const onTrack = work.filter((w) => !w.pitting);
   const pitting = work.filter((w) => w.pitting);
   const deploy = status === 'SC' && prevStatus === 'G';
   const squeeze = status === 'RED' ? 0 : status === 'SC' ? 0.35 : 1;
+  const m = ctx.bundle.model;
+  const lapRef = m.fieldMedian;
+  // Lapped cars keep their gap until they are waved past (after a few SC laps), then drive round
+  // at race pace to the back of the queue. Squeezing their whole gap would unlap them at once.
+  let scLaps = 0;
+  for (let k = L - 1; k >= 0 && ctx.bundle.status[k] === 'SC'; k--) scLaps++;
+  const waved = status === 'SC' && scLaps > 4;
+  const head = onTrack[0];
   for (let i = 0; i < onTrack.length; i++) {
     const w = onTrack[i];
     if (i === 0) continue;
@@ -671,7 +679,13 @@ function resolveNeutral(s: RaceState, work: Work[], status: LapStatus, prevStatu
       w.end = Math.max(w.end, a.end + 0.3);
     } else {
       const g = Math.max(0, w.startCum - a.startCum);
-      const target = a.end + SC_GAP + Math.max(0, g - SC_GAP) * squeeze;
+      const natural = w.startCum + w.free;
+      // A car a lap or more behind the head of the queue is lapped (see above).
+      const lapped = status === 'SC' && w.startCum - head.startCum >= lapRef;
+      const raceLap = w.startCum + Math.min(w.free, lapRef);
+      // A real lap already holds whatever unlapping really happened on it.
+      let target = lapped ? (waved && !w.real ? raceLap : natural) : a.end + SC_GAP + Math.max(0, g - SC_GAP) * squeeze;
+      if (lapped) target = Math.max(target, a.end + SC_GAP);
       w.end = w.real && a.real ? Math.max(w.end, a.end + 0.3) : Math.max(target, a.end + 0.3);
     }
     if (Math.abs(w.end - (w.startCum + w.free)) > 1e-9) w.real = w.onReal = false;

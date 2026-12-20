@@ -98,6 +98,21 @@ describe('race engine', () => {
     expect(Math.max(...leadLap)).toBeLessThan(3);
   });
 
+  it('a lapped car unlaps under the SC at a realistic rate, not by the queue squeeze', () => {
+    const { ctx, b } = vegas();
+    const ant = byCode(b, 'ANT');
+    const law = byCode(b, 'LAW');
+    // LAW was two laps down and was waved through under the lap 19 SC, restarting ~37 s back.
+    // A player change ahead takes him off the real timeline; he must not teleport to the queue.
+    const s = runTo(ctx, createRace(ctx, { seed: 3, playerTeam: 'Mercedes' }), 26, (lap) =>
+      lap === 19 ? [{ type: 'box', driver: ant, compound: 'MEDIUM' }] : [],
+    );
+    const leader = s.cars[s.order[0]];
+    const realLeader = Math.min(...Object.values(ctx.realCum).map((r) => r[25] ?? Infinity));
+    const realGap = ctx.realCum[law][25]! - realLeader;
+    expect(Math.abs(s.cars[law].cum - leader.cum - realGap)).toBeLessThan(10);
+  });
+
   it('a knocked-out pole-sitter starts P11 and races through traffic', () => {
     const { ctx, b } = vegas();
     const pole = b.grid[0];

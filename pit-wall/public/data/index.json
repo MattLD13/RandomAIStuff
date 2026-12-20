@@ -106,7 +106,7 @@
    "positionMae": 0,
    "gapMedian": 0.035,
    "exact": 20,
-   "modelOnlyMae": 1.1
+   "modelOnlyMae": 1
   }
  },
  {
@@ -220,7 +220,7 @@
    "positionMae": 0,
    "gapMedian": 0.258,
    "exact": 16,
-   "modelOnlyMae": 0.88
+   "modelOnlyMae": 1.13
   }
  },
  {
@@ -338,7 +338,7 @@
    "positionMae": 0,
    "gapMedian": 0.087,
    "exact": 20,
-   "modelOnlyMae": 1.6
+   "modelOnlyMae": 1.7
   }
  },
  {
@@ -616,7 +616,7 @@
    "positionMae": 0,
    "gapMedian": 0.055,
    "exact": 20,
-   "modelOnlyMae": 1.5
+   "modelOnlyMae": 2.4
   }
  },
  {

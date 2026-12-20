@@ -189,11 +189,14 @@ export function buildContext(bundle: RaceBundle): RaceContext {
  * real one; otherwise a stand-in: the driver's nearest normal lap for a normal lap, or the
  * field's median for that kind of lap.
  */
-export function residualFor(ctx: RaceContext, d: number, L: number, kind: SimKind): { r: number; real: boolean } {
+export function residualFor(ctx: RaceContext, d: number, L: number, kind: SimKind, onReal = true): { r: number; real: boolean } {
   const dl = ctx.bundle.laps[d];
   const res = ctx.resid[d];
   const rk = dl?.kind[L - 1];
-  if (rk != null && res?.[L - 1] != null && simKindFromReal(rk) === kind) return { r: res[L - 1]!, real: true };
+  // A neutralised lap's real time says where the car was in the queue (or that it was unlapping),
+  // not how fast it was. Off the real timeline it runs a typical lap and the queue places it.
+  const typicalNeutral = kind === 'neutral' && !onReal;
+  if (rk != null && !typicalNeutral && res?.[L - 1] != null && simKindFromReal(rk) === kind) return { r: res[L - 1]!, real: true };
   if (kind === 'normal' && res) {
     for (let k = 1; k <= 6; k++) {
       for (const j of [L - k, L + k]) {
