@@ -41,7 +41,7 @@ from the OpenF1 API (rate limited, slow) and is not needed for UI work. The proc
 | `src/engine/` | Deterministic race engine: `race.ts` (lap loop, pit stops, SC/VSC/red flags, finish), `model.ts` (lap-time and tyre model), `ai.ts` (AI strategists), `strategy.ts` (strategy panel projections), `regs.ts` (season rules and what-if rules), `drills.ts` and `drillsearch.ts` (drill finding, scoring, star targets), `quali.ts`, `rng.ts` (keyed hash RNG) |
 | `src/app/` | React app: `App.tsx` (screens and flow), `game.ts` (session, grading), `career.ts` (stars, unlocks, daily drill), `store.ts` (IndexedDB saves, drill bests), `data.ts` (fetching bundles), `styles.css` (all styling) |
 | `src/app/components/` | `Career.tsx` (Home, Career, drill brief and outcome), `Screens.tsx` (race picker, quali, results), `PitWall.tsx` (live race screen, shot clock, layout), `Tower.tsx` (timing tower), `CarPanel.tsx`, `Decision.tsx`, `Charts.tsx`, `Radio.tsx`, `bits.tsx` (small shared pieces) |
-| `src/app/three/car.ts` | Draft procedural 3D car (three.js). Not wired into the UI yet and not checked visually. See `docs/ui-redesign.md`. |
+| `src/app/three/car.ts` | Rough draft of a procedural 3D car (three.js): scaffolding only, far below the quality bar in `docs/ui-redesign.md` task 2. Not wired into the UI. |
 | `src/data/types.ts` | Shared types (race bundle, drills, index) |
 | `scripts/` | Data pipeline (`fetch-openf1.mjs`, `process.ts`), `calibrate.ts`, `drills.ts`, `vite-offline.ts` (writes the service worker precache list at build time) |
 | `public/data/` | Committed race bundles (`races/*.json`, 93 races), `index.json`, `drills.json` |

@@ -79,35 +79,105 @@ works at 390x844, and the smoke test passes.
 
 ## Task 2: 3D cars
 
-Wire up the draft in `src/app/three/car.ts` and show a real-time 3D car where it adds the most.
+Show real-time 3D cars that look like real modern F1 cars: correct proportions, the shapes the
+regulations produce, and quality materials and lighting. A glance at a screenshot should read as
+"an F1 car", not a toy. A blocky or cartoon car is not done.
 
-- **The draft.** `buildCar({ color, accent?, compound?, number? })` returns a `THREE.Group` of an
-  original open-wheel car built from code (lofted chassis and sidepods, front and rear wings,
-  halo, helmet, suspension, wheels with a compound-coloured sidewall band, number on the nose),
-  plus `setCompound()` and `dispose()`. It type-checks but has never been rendered: render it,
-  look at it from all sides, and fix anything that looks wrong (normals, proportions, parts
-  floating or intersecting, wing orientation).
-- **Component.** Write a `Car3D` React component that is lazy-loaded (`React.lazy` plus a dynamic
-  import of three.js, so three.js is in its own chunk and not in the main bundle). It should:
-  - set up the renderer, camera, an environment map (for example `RoomEnvironment` through
-    `PMREMGenerator`), soft shadows on a transparent floor, and ACES tone mapping;
-  - let the player drag to rotate (`OrbitControls`, no zoom or pan), with slow auto-rotation;
+### The car
+
+- **Match each season's regulations.** The game covers two generations, and the car shown should
+  match the race's season (`bundle.year`):
+  - 2023 to 2025: ground-effect cars, 18-inch wheels with low-profile tyres (about 720 mm
+    diameter), wheelbase up to 3600 mm, width 2000 mm. Full-width front wing with four elements
+    that sweep up to the nose, a big rear wing with a beam wing below it, and a deep floor with
+    venturi tunnels and fences.
+  - 2026: smaller and lighter cars, wheelbase up to 3400 mm, width 1900 mm, narrower tyres,
+    simpler front wing, and movable front and rear wing flaps (active aero).
+
+  Check every figure against the FIA Formula 1 Technical Regulations for that season (published
+  on fia.com) before modelling. Use public photos and technical drawings of real cars as
+  references for proportions and surfaces. A pinned reference sheet in `docs/` (dimensions,
+  side/top/front outlines) is welcome.
+- **Every visible part should have the right shape.**
+  - Body: a nose and survival cell with the right taper and height, and sidepods with
+    undercut, inlet and downwash ramp in the current style.
+  - Engine cover and rear: the engine cover with its fin, the airbox above the driver, and a
+    tapering coke-bottle rear.
+  - Aero: the floor edge and diffuser, and wings with real airfoil sections, endplates and
+    the rear wing's swan-neck or central pillar.
+  - Safety and wheels: the halo in its real shape, suspension arms, and wheel covers.
+  - Driver: a helmet in the cockpit.
+- **The level of detail means a few tens of thousands of triangles, not a few hundred.** Model
+  each part as smooth, curved surfaces (subdivision, lofts with many sections, or a proper
+  modelled mesh), with bevelled edges and no visible faceting. Keep it under about 150k
+  triangles so phones run it smoothly.
+
+### How to build it
+
+Two acceptable routes; pick the one that gives the better result and say why in the commit:
+
+1. **A modelled glTF.** A real 3D model (`.glb`) in `public/models/`, compressed with Draco or
+   meshopt (aim for under 3 MB per car), loaded with `GLTFLoader`. It must be:
+   - licensed for redistribution in a public repository (CC0, or CC-BY with credit in the README
+     and in-game credits);
+   - a generic modern F1 car, not a copy of a specific team's car. Many "free" F1 models online are
+     ripped from licensed video games or are team replicas: do not use those, whatever licence the
+     uploader claims.
+
+   Record the source URL, author and licence in `public/models/CREDITS.md`. The body paint should
+   be a separate material (or masked by vertex colour or texture) so the team colour can be
+   applied at runtime.
+2. **Built in code.** Extend or replace the draft in `src/app/three/car.ts`, which is only a
+   rough start: a simple lofted chassis with basic wings, a halo and wheels. It is nowhere near the
+   quality bar above; treat it as scaffolding. If you go this way, generate the surfaces at the
+   detail level above.
+
+### Materials, lighting and rendering
+
+- **Paint:** physically based, with clearcoat and metallic flake for the team colour. Exposed
+  carbon fibre should have a real weave (a normal or roughness map, generated or CC0).
+- **Tyres:** matte rubber with sidewall detail and a coloured compound band. Use generic
+  lettering or none: no Pirelli branding.
+- **Other parts:** satin rims, a glossy visor and helmet.
+- **Lighting:** a small HDR environment for reflections (for example a 1k CC0 studio HDRI from
+  Poly Haven, bundled for offline use, credited) or `RoomEnvironment`, a key light with soft
+  shadows, contact shadows or ambient occlusion under the car, ACES tone mapping and sRGB output.
+- **Rendering:**
+  - Anti-aliasing on, and the device pixel ratio capped at 2.
+  - It must hold 60 fps on a mid-range phone; drop shadow resolution or detail when it can't.
+
+### The component and where it shows
+
+- **The component:** `Car3D` is lazy-loaded (`React.lazy` plus a dynamic import, so three.js and
+  the models are in their own chunk and not in the main bundle). It should:
+  - let the player drag to rotate (`OrbitControls`, no pan, little or no zoom), with slow
+    auto-rotation that turns off under `prefers-reduced-motion`;
   - render only while on screen (`IntersectionObserver`) and dispose of everything on unmount;
-  - turn auto-rotation off under `prefers-reduced-motion`;
-  - render nothing (or a flat team-colour silhouette) if WebGL is not available.
-- **Where.**
-  - Home hero: the daily drill's team car.
+  - show a flat team-colour silhouette if WebGL is not available.
+- **Where:**
+  - Home hero: the daily drill's team car, a large, dramatic shot.
   - Team picker: the selected team's car.
   - Drill brief and result: the car you run, on the compound it is on.
   - Optionally: the result screen's podium.
 
-  Do not put a WebGL canvas on the live race screen's main panels: it must stay fast on phones.
-- **Liveries.** Team colour from the bundle (`drivers[].teamColor`), an automatic accent colour,
-  the driver's number. No logos, sponsor marks or copies of real cars or liveries.
+  No WebGL on the live race screen's main panels: it must stay fast on phones.
+- **Liveries:**
+  - Team colour from the bundle (`drivers[].teamColor`), with an automatic second colour and the
+    driver's number.
+  - No team logos, sponsor marks or copies of real liveries, and no copied team car designs:
+    those belong to the teams, and this is a public repository (see `AGENTS.md`).
 
-Done when: the car looks right from every angle in screenshots, three.js loads only on screens
-that show a car (check the build output: main chunk not much bigger than before), the app still
-works offline, and the smoke test passes on phone and desktop.
+### Done when
+
+- **Screenshots look like a modern F1 car:** front three-quarter, rear three-quarter, side, top
+  and front views on both the phone and desktop screenshots (add them to the smoke test or a
+  separate script). Put each next to a reference photo of a real car from the same season: the
+  proportions and silhouette should match closely.
+- **Both generations work:** 2023-2025 and 2026 cars are both done and picked by season.
+- **The bundle stays lean:** three.js and the models load only on screens that show a car
+  (check the build output: main chunk not much bigger than before).
+- **Offline:** the app still works with the network off, models included.
+- **Tests:** the smoke test passes on phone and desktop.
 
 ## Task 3: the pit wall theme
 
