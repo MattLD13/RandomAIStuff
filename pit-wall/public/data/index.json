@@ -1,0 +1,879 @@
+[
+ {
+  "id": "2026-01-melbourne",
+  "round": 1,
+  "name": "Australian Grand Prix",
+  "location": "Melbourne",
+  "date": "2026-03-08",
+  "totalLaps": 58,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "RUS",
+  "neutral": [
+   {
+    "lap": 12,
+    "kind": "VSC"
+   },
+   {
+    "lap": 19,
+    "kind": "VSC"
+   },
+   {
+    "lap": 34,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.029,
+   "exact": 16,
+   "modelOnlyMae": 0.38
+  }
+ },
+ {
+  "id": "2026-02-shanghai",
+  "round": 2,
+  "name": "Chinese Grand Prix",
+  "location": "Shanghai",
+  "date": "2026-03-15",
+  "totalLaps": 56,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 11,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.073,
+   "exact": 15,
+   "modelOnlyMae": 0.4
+  }
+ },
+ {
+  "id": "2026-03-suzuka",
+  "round": 3,
+  "name": "Japanese Grand Prix",
+  "location": "Suzuka",
+  "date": "2026-03-29",
+  "totalLaps": 53,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 22,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.035,
+   "exact": 20,
+   "modelOnlyMae": 1.1
+  }
+ },
+ {
+  "id": "2026-04-miami-gardens",
+  "round": 4,
+  "name": "Miami Grand Prix",
+  "location": "Miami Gardens",
+  "date": "2026-05-03",
+  "totalLaps": 57,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 6,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.015,
+   "exact": 18,
+   "modelOnlyMae": 0.44
+  }
+ },
+ {
+  "id": "2026-05-montreal",
+  "round": 5,
+  "name": "Canadian Grand Prix",
+  "location": "Montréal",
+  "date": "2026-05-24",
+  "totalLaps": 68,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 31,
+    "kind": "VSC"
+   },
+   {
+    "lap": 46,
+    "kind": "VSC"
+   },
+   {
+    "lap": 53,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.036,
+   "exact": 16,
+   "modelOnlyMae": 0.75
+  }
+ },
+ {
+  "id": "2026-06-monte-carlo",
+  "round": 6,
+  "name": "Monaco Grand Prix",
+  "location": "Monte Carlo",
+  "date": "2026-06-07",
+  "totalLaps": 78,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 61,
+    "kind": "SC"
+   },
+   {
+    "lap": 68,
+    "kind": "RED"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.258,
+   "exact": 16,
+   "modelOnlyMae": 0.88
+  }
+ },
+ {
+  "id": "2026-07-barcelona",
+  "round": 7,
+  "name": "Barcelona Grand Prix",
+  "location": "Barcelona",
+  "date": "2026-06-14",
+  "totalLaps": 66,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "HAM",
+  "neutral": [
+   {
+    "lap": 41,
+    "kind": "VSC"
+   },
+   {
+    "lap": 63,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.074,
+   "exact": 17,
+   "modelOnlyMae": 0.18
+  }
+ },
+ {
+  "id": "2026-08-spielberg",
+  "round": 8,
+  "name": "Austrian Grand Prix",
+  "location": "Spielberg",
+  "date": "2026-06-28",
+  "totalLaps": 71,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "RUS",
+  "neutral": [
+   {
+    "lap": 25,
+    "kind": "VSC"
+   },
+   {
+    "lap": 53,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.046,
+   "exact": 18,
+   "modelOnlyMae": 0.67
+  }
+ },
+ {
+  "id": "2026-09-silverstone",
+  "round": 9,
+  "name": "British Grand Prix",
+  "location": "Silverstone",
+  "date": "2026-07-05",
+  "totalLaps": 52,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "LEC",
+  "neutral": [
+   {
+    "lap": 22,
+    "kind": "VSC"
+   },
+   {
+    "lap": 39,
+    "kind": "VSC"
+   },
+   {
+    "lap": 48,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.087,
+   "exact": 20,
+   "modelOnlyMae": 1.6
+  }
+ },
+ {
+  "id": "2026-10-spa-francorchamps",
+  "round": 10,
+  "name": "Belgian Grand Prix",
+  "location": "Spa-Francorchamps",
+  "date": "2026-07-19",
+  "totalLaps": 44,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "SC"
+   },
+   {
+    "lap": 18,
+    "kind": "VSC"
+   },
+   {
+    "lap": 20,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.089,
+   "exact": 19,
+   "modelOnlyMae": 0.95
+  }
+ },
+ {
+  "id": "2026-11-budapest",
+  "round": 11,
+  "name": "Hungarian Grand Prix",
+  "location": "Budapest",
+  "date": "2026-07-26",
+  "totalLaps": 70,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 56,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.043,
+   "exact": 19,
+   "modelOnlyMae": 0.84
+  }
+ },
+ {
+  "id": "2026-12-zandvoort",
+  "round": 12,
+  "name": "Dutch Grand Prix",
+  "location": "Zandvoort",
+  "date": "2026-08-23",
+  "totalLaps": 72,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Racing Bulls",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "SC"
+   },
+   {
+    "lap": 3,
+    "kind": "RED"
+   },
+   {
+    "lap": 4,
+    "kind": "SC"
+   },
+   {
+    "lap": 55,
+    "kind": "VSC"
+   },
+   {
+    "lap": 70,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.026,
+   "exact": 17,
+   "modelOnlyMae": 0.94
+  }
+ },
+ {
+  "id": "2026-13-monza",
+  "round": 13,
+  "name": "Italian Grand Prix",
+  "location": "Monza",
+  "date": "2026-09-06",
+  "totalLaps": 53,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Racing Bulls",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 3,
+    "kind": "SC"
+   },
+   {
+    "lap": 4,
+    "kind": "RED"
+   },
+   {
+    "lap": 5,
+    "kind": "SC"
+   },
+   {
+    "lap": 28,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.04,
+   "exact": 19,
+   "modelOnlyMae": 0.95
+  }
+ },
+ {
+  "id": "2026-14-madrid",
+  "round": 14,
+  "name": "Spanish Grand Prix",
+  "location": "Madrid",
+  "date": "2026-09-13",
+  "totalLaps": 57,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Racing Bulls",
+   "Williams",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 15,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.069,
+   "exact": 18,
+   "modelOnlyMae": 1
+  }
+ },
+ {
+  "id": "2026-15-baku",
+  "round": 15,
+  "name": "Azerbaijan Grand Prix",
+  "location": "Baku",
+  "date": "2026-09-26",
+  "totalLaps": 51,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "RUS",
+  "neutral": [
+   {
+    "lap": 31,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.152,
+   "exact": 16,
+   "modelOnlyMae": 2.13
+  }
+ },
+ {
+  "id": "2026-16-kuala-lumpur",
+  "round": 16,
+  "name": "Bahrain Grand Prix",
+  "location": "Kuala Lumpur",
+  "date": "2026-10-04",
+  "totalLaps": 55,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 10,
+    "kind": "SC"
+   },
+   {
+    "lap": 43,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.055,
+   "exact": 20,
+   "modelOnlyMae": 1.5
+  }
+ },
+ {
+  "id": "2026-17-marina-bay",
+  "round": 17,
+  "name": "Singapore Grand Prix",
+  "location": "Marina Bay",
+  "date": "2026-10-11",
+  "totalLaps": 62,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 9,
+    "kind": "VSC"
+   },
+   {
+    "lap": 39,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.022,
+   "exact": 19,
+   "modelOnlyMae": 1.16
+  }
+ },
+ {
+  "id": "2026-18-austin",
+  "round": 18,
+  "name": "United States Grand Prix",
+  "location": "Austin",
+  "date": "2026-10-25",
+  "totalLaps": 56,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 52,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.072,
+   "exact": 19,
+   "modelOnlyMae": 1.16
+  }
+ },
+ {
+  "id": "2026-19-mexico-city",
+  "round": 19,
+  "name": "Mexico City Grand Prix",
+  "location": "Mexico City",
+  "date": "2026-11-01",
+  "totalLaps": 71,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 7,
+    "kind": "VSC"
+   },
+   {
+    "lap": 45,
+    "kind": "SC"
+   },
+   {
+    "lap": 46,
+    "kind": "RED"
+   },
+   {
+    "lap": 47,
+    "kind": "SC"
+   },
+   {
+    "lap": 59,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.083,
+   "exact": 17,
+   "modelOnlyMae": 1.76
+  }
+ },
+ {
+  "id": "2026-20-sao-paulo",
+  "round": 20,
+  "name": "São Paulo Grand Prix",
+  "location": "São Paulo",
+  "date": "2026-11-08",
+  "totalLaps": 71,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "NOR",
+  "neutral": [],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.019,
+   "exact": 20,
+   "modelOnlyMae": 1.8
+  }
+ },
+ {
+  "id": "2026-21-las-vegas",
+  "round": 21,
+  "name": "Las Vegas Grand Prix",
+  "location": "Las Vegas",
+  "date": "2026-11-22",
+  "totalLaps": 50,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 19,
+    "kind": "SC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.036,
+   "exact": 19,
+   "modelOnlyMae": 1.47
+  }
+ },
+ {
+  "id": "2026-22-lusail",
+  "round": 22,
+  "name": "Qatar Grand Prix",
+  "location": "Lusail",
+  "date": "2026-11-29",
+  "totalLaps": 57,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "ANT",
+  "neutral": [
+   {
+    "lap": 11,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.051,
+   "exact": 19,
+   "modelOnlyMae": 0.95
+  }
+ },
+ {
+  "id": "2026-23-yas-marina",
+  "round": 23,
+  "name": "Abu Dhabi Grand Prix",
+  "location": "Yas Marina",
+  "date": "2026-12-06",
+  "totalLaps": 58,
+  "teams": [
+   "McLaren",
+   "Red Bull Racing",
+   "Audi",
+   "Alpine",
+   "Cadillac",
+   "Mercedes",
+   "Aston Martin",
+   "Ferrari",
+   "Williams",
+   "Racing Bulls",
+   "Haas F1 Team"
+  ],
+  "winner": "VER",
+  "neutral": [
+   {
+    "lap": 2,
+    "kind": "VSC"
+   },
+   {
+    "lap": 38,
+    "kind": "VSC"
+   }
+  ],
+  "calibration": {
+   "positionMae": 0,
+   "gapMedian": 0.056,
+   "exact": 19,
+   "modelOnlyMae": 2.32
+  }
+ }
+]
