@@ -1,0 +1,693 @@
+0 HEAD
+1 SOUR DICKS_ARCHIVE
+2 NAME Dicks Family Archive
+1 SUBM @SUB1@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+0 @SUB1@ SUBM
+1 NAME Family archive
+0 @I1@ INDI
+1 NAME Harry /Dickes/
+1 NOTE Harry Dickes is the home person
+1 SOUR @R1@
+2 PAGE Page 1
+1 NOTE The relationship report starts here. It names five sons and three daughters, with three different surname spellings across the two generations.
+1 FAMS @F1@
+1 FAMS @F9@
+0 @I2@ INDI
+1 NAME Ben /Dix/
+1 NOTE Ben Dix is a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I3@ INDI
+1 NAME Charlie /Dicks/
+1 NOTE Charlie Dicks is a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I4@ INDI
+1 NAME Samuel /Dicks/
+2 NICK Sammy
+1 NOTE Samuel (Sammy) Dicks is a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I5@ INDI
+1 NAME Aaron Louis /Dicks/
+1 NOTE Aaron Louis Dicks is a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I6@ INDI
+1 NAME Isidore /Dicks/
+1 NOTE Isidore Dicks is a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I7@ INDI
+1 NAME Betty /Dicks/
+1 NOTE Betty Dicks is a daughter of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I8@ INDI
+1 NAME Rose /Schneider/
+1 NAME Rose /Dicks/
+1 NOTE Rose Schneider [Dicks] is a daughter of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I9@ INDI
+1 NAME Hannah /Leif/
+1 NAME Hannah /Dicks/
+1 NOTE Hannah Leif [Dicks] is a daughter of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F1@
+0 @I10@ INDI
+1 NAME Esther /Dickes/
+1 NAME Esther /Frankel/
+1 NOTE Esther Dickes [Frankel] is the wife of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F9@
+0 @I11@ INDI
+1 NAME Philip /Dicks/
+1 NOTE Philip Dicks is a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F2@
+1 FAMS @F3@
+0 @I12@ INDI
+1 NAME Mindy /Federman/
+1 NAME Mindy /Dicks/
+1 NOTE Mindy Federman [Dicks] is a granddaughter of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I13@ INDI
+1 NAME Florence /Dicks/
+1 NAME Florence /Chaiken/
+1 NOTE Florence Dicks [Chaiken] is a daughter-in-law of Harry Dickes (the wife of his son)
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F2@
+0 @I14@ INDI
+1 NAME Sue /Dicks/
+1 NOTE Sue Dicks is a daughter-in-law of Harry Dickes (the wife of his son)
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I15@ INDI
+1 NAME Robert /Schneider/
+1 NOTE Robert Schneider is a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I16@ INDI
+1 NAME Sherman /Schneider/
+1 NOTE Sherman Schneider is a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I17@ INDI
+1 NAME Bernard /Schneider/
+2 NICK Barney
+1 NAME Bernard /Mirsky/
+1 NOTE Bernard (Barney) Schneider [Mirsky] is a son-in-law of Harry Dickes (the husband of his daughter)
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I18@ INDI
+1 NAME Aaron /Leif/
+1 NOTE Aaron Leif is a son-in-law of Harry Dickes (the husband of his daughter)
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I19@ INDI
+1 NAME Scott /Friedman/
+1 NAME Scott /Dicks/
+1 NOTE Scott Friedman [Dicks] is a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I20@ INDI
+1 NAME Robert Adam /Dicks/
+2 NICK Rob
+1 NOTE Robert Adam Dicks is a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 NOTE The report calls Robert Adam Dicks a great-grandson of Harry Dickes. The family knows him as Rob.
+1 FAMC @F3@
+1 FAMS @F5@
+0 @I21@ INDI
+1 NAME Meryl /Dicks/
+1 NAME Meryl /Weisel/
+1 NOTE Meryl Dicks [Weisel] is the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F3@
+1 FAMC @F4@
+0 @I22@ INDI
+1 NAME Seth /Federman/
+1 NOTE Seth Federman is a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I23@ INDI
+1 NAME Doug /Federman/
+1 NOTE Doug Federman is the husband of a granddaughter of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I24@ INDI
+1 NAME Louis /Chaiken/
+1 NOTE Louis Chaiken is an in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I25@ INDI
+1 NAME Rebecca /Chaiken/
+1 NAME Rebecca /Kramer/
+1 NOTE Rebecca Chaiken [Kramer] is an in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I26@ INDI
+1 NAME Isadore /Chaiken/
+2 NICK Izzy
+1 NOTE Isadore (Izzy) Chaiken is a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I27@ INDI
+1 NAME Alexander /Chaiken/
+2 NICK Elly
+1 NOTE Alexander (Elly) Chaiken is a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I28@ INDI
+1 NAME Rae /Snowhite/
+1 NAME Rae /Chaiken/
+1 NOTE Rae Snowhite [Chaiken] is a sister of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I29@ INDI
+1 NAME Lori /Schneider/
+1 NOTE Lori Schneider is the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I30@ INDI
+1 NAME Matthew /Dicks/
+1 NOTE Matthew Dicks is a direct descendant of Harry Dickes (4 generations; great-great-grandson)
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F5@
+0 @I31@ INDI
+1 NAME Ryan /Dicks/
+1 NOTE Ryan Dicks is a direct descendant of Harry Dickes (4 generations; great-great-grandson)
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F5@
+0 @I32@ INDI
+1 NAME Emily /Dicks/
+1 NOTE Emily Dicks is a direct descendant of Harry Dickes (4 generations; great-great-granddaughter)
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMC @F5@
+0 @I33@ INDI
+1 NAME Caroline /Dicks/
+1 NAME Caroline /Spector/
+1 NOTE Caroline Dicks [Spector] is the wife of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F5@
+1 FAMC @F6@
+0 @I34@ INDI
+1 NAME Dr. Abigail /Friedman/
+1 NOTE Dr. Abigail Friedman is the wife of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I35@ INDI
+1 NAME Emanuel /Weisel/
+1 NOTE Emanuel Weisel is an in-law of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F4@
+1 FAMC @F7@
+0 @I36@ INDI
+1 NAME Ruth /Weisel/
+1 NAME Ruth /Slate/
+1 NOTE Ruth Weisel [Slate] is an in-law of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F4@
+1 FAMC @F8@
+0 @I37@ INDI
+1 NAME Dr. Arthur /Weisel/
+1 NOTE Dr. Arthur Weisel is a brother of a daughter-in-law of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I38@ INDI
+1 NAME Melvin /Chaiken/
+1 NOTE Melvin Chaiken is a nephew of the wife of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I39@ INDI
+1 NAME Harvey /Chaiken/
+1 NOTE Harvey Chaiken is a nephew of the wife of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I40@ INDI
+1 NAME Paul /Chaiken/
+1 NOTE Paul Chaiken is a nephew of the wife of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I41@ INDI
+1 NAME Lisa /Schwartz/
+1 NAME Lisa /Chaiken/
+1 NOTE Lisa Schwartz [Chaiken] is a niece of the wife of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I42@ INDI
+1 NAME Eva /Chaiken/
+1 NOTE Eva Chaiken is the wife of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I43@ INDI
+1 NAME Rose /Chaiken/
+1 NOTE Rose Chaiken is the wife of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I44@ INDI
+1 NAME Lee Allen /Snowhite/
+1 NOTE Lee Allen Snowhite is a nephew of the wife of a son of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I45@ INDI
+1 NAME Nathan /Snowhite/
+1 NOTE Nathan Snowhite is the husband of a sister of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I46@ INDI
+1 NAME Stanley /Spector/
+1 NOTE Stanley Spector is the father-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F6@
+0 @I47@ INDI
+1 NAME Rabbi John /Friedman/
+1 NOTE Rabbi John Friedman is the father-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I48@ INDI
+1 NAME Dr. Nan /Friedman/
+1 NAME Dr. Nan /Eisenberg/
+1 NOTE Dr. Nan Friedman [Eisenberg] is the mother-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I49@ INDI
+1 NAME Joyce /Spector/
+1 NOTE Joyce Spector is the mother-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F6@
+0 @I50@ INDI
+1 NAME Dr. Joshua /Friedman/
+1 NOTE Dr. Joshua Friedman is a brother-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I51@ INDI
+1 NAME Stephanie /Cohen/
+1 NAME Stephanie /Spector/
+1 NOTE Stephanie Cohen [Spector] is a sister-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I52@ INDI
+1 NAME Michael /Weisel/
+1 NOTE Michael Weisel is a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F7@
+0 @I53@ INDI
+1 NAME Rebecca /Weisel/
+1 NOTE Rebecca Weisel is a grandmother of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F7@
+0 @I54@ INDI
+1 NAME Jack /Weisel/
+1 NOTE Jack Weisel is an uncle of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I55@ INDI
+1 NAME Harry /Slate/
+1 NOTE Harry Slate is a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F8@
+0 @I56@ INDI
+1 NAME Sarah /Slate/
+1 NAME Sarah /Bender/
+1 NOTE Sarah Slate [Bender] is a grandmother of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+1 FAMS @F8@
+0 @I57@ INDI
+1 NAME Charles /Slate/
+1 NOTE Charles Slate is an uncle of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I58@ INDI
+1 NAME Marilyn /Weisel/
+1 NAME Marilyn /Slate/
+1 NOTE Marilyn Weisel [Slate] is an aunt of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I59@ INDI
+1 NAME Seth /Weisel/
+1 NOTE Seth Weisel is a nephew of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I60@ INDI
+1 NAME Andrew /Weisel/
+1 NOTE Andrew Weisel is a nephew of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I61@ INDI
+1 NAME Cara /Haladey/
+1 NAME Cara /Weisel/
+1 NOTE Cara Haladey [Weisel] is a niece of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I62@ INDI
+1 NAME Judy /Weisel/
+1 NOTE Judy Weisel is a sister-in-law of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I63@ INDI
+1 NAME Michael Paul /Chaiken/
+1 NOTE Michael Paul Chaiken is a grandson of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I64@ INDI
+1 NAME Dawn /Chaiken/
+1 NOTE Dawn Chaiken is a granddaughter of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 1
+0 @I65@ INDI
+1 NAME Margaret /Chaiken/
+1 NOTE Margaret Chaiken is a granddaughter of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I66@ INDI
+1 NAME Lori /Chaiken/
+1 NOTE Lori Chaiken is a granddaughter of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I67@ INDI
+1 NAME Virginia /Chaiken/
+1 NOTE Virginia Chaiken is the wife of a nephew of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I68@ INDI
+1 NAME Glenda /Chaiken/
+1 NOTE Glenda Chaiken is the wife of a nephew of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I69@ INDI
+1 NAME Alex /Schwartz/
+1 NOTE Alex Schwartz is a grandson of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I70@ INDI
+1 NAME Naomi /Schwartz/
+1 NOTE Naomi Schwartz is a granddaughter of a brother of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I71@ INDI
+1 NAME Mark /Schwartz/
+1 NOTE Mark Schwartz is the husband of a niece of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I72@ INDI
+1 NAME Lindsey /Snowhite/
+1 NOTE Lindsey Snowhite is a granddaughter of a sister of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I73@ INDI
+1 NAME Katie /Snowhite/
+1 NOTE Katie Snowhite is a granddaughter of a sister of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I74@ INDI
+1 NAME Laura /Snowhite/
+1 NOTE Laura Snowhite is the wife of a nephew of a daughter-in-law of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I75@ INDI
+1 NAME Laura /Grant/
+1 NOTE Laura Grant is the wife of a brother-in-law of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I76@ INDI
+1 NAME Joel /Cohen/
+1 NOTE TODO of a great-grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+1 NOTE The report leaves the relationship unfinished. Check the original tree before attaching Joel to a branch.
+0 @I77@ INDI
+1 NAME Robert /Weisel/
+1 NOTE Robert Weisel is a cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I78@ INDI
+1 NAME David /Weisel/
+1 NOTE David Weisel is a cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I79@ INDI
+1 NAME /Saleduchas/
+1 NOTE Great Grandfather Saleduchas is a great-grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+1 NOTE The report uses a family title in place of a given name.
+0 @I80@ INDI
+1 NAME Sarah /Saleduchas/
+1 NOTE Sarah Saleduchas is a great-grandmother of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I81@ INDI
+1 NAME Morris /Slate/
+1 NOTE Morris Slate is a brother of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I82@ INDI
+1 NAME Abraham /Slate/
+1 NOTE Abraham Slate is a brother of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I83@ INDI
+1 NAME Sydney /Slate/
+1 NOTE Sydney Slate is a brother of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I84@ INDI
+1 NAME Anna /Sedelle/
+1 NAME Anna /Slate/
+1 NOTE Anna Sedelle [Slate] is a sister of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I85@ INDI
+1 NAME Freda /Kahn/
+1 NAME Freda /Slate/
+1 NOTE Freda Kahn [Slate] is a sister of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I86@ INDI
+1 NAME Mary /Rothman/
+1 NAME Mary /Slate/
+1 NOTE Mary Rothman [Slate] is a sister of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I87@ INDI
+1 NAME Jeff /Slate/
+1 NOTE Jeff Slate is a cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I88@ INDI
+1 NAME Barbara /Slate/
+1 NOTE Barbara Slate is a cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I89@ INDI
+1 NAME Sheryl /Levy/
+1 NAME Sheryl /Slate/
+1 NOTE Sheryl Levy [Slate] is a cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I90@ INDI
+1 NAME Pearl /Slate/
+1 NOTE Pearl Slate is an aunt by marriage of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I91@ INDI
+1 NAME Jack /Haladey/
+1 NOTE Jack Haladey is a grandson of a brother of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I92@ INDI
+1 NAME Amanda /Haladey/
+1 NOTE Amanda Haladey is a granddaughter of a brother of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I93@ INDI
+1 NAME Tom /Haladey/
+1 NOTE Tom Haladey is the husband of a niece of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I94@ INDI
+1 NAME Rose /Slate/
+1 NOTE Rose Slate is a sister-in-law of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I95@ INDI
+1 NAME /Slate/
+2 NICK Fannie, Bessie
+1 NAME /Needle/
+1 NOTE Gussie (Fannie) (Bessie) Slate [Needle] is a sister-in-law of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I96@ INDI
+1 NAME Sarah /Slate/
+1 NAME Sarah /Applebaum/
+1 NOTE Sarah Slate [Applebaum] is a sister-in-law of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I97@ INDI
+1 NAME Louis /Rothman/
+1 NOTE Louis Rothman is a first cousin once removed of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I98@ INDI
+1 NAME Edward /Rothman/
+1 NOTE Edward Rothman is a first cousin once removed of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I99@ INDI
+1 NAME Rita /Wortman/
+1 NAME Rita /Kahn/
+1 NOTE Rita Wortman [Kahn] is a first cousin once removed of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I100@ INDI
+1 NAME Hyman /Sedelle/
+1 NOTE Hyman Sedelle is a brother-in-law of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I101@ INDI
+1 NAME Irving /Rothman/
+1 NOTE Irving Rothman is a brother-in-law of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I102@ INDI
+1 NAME Morris /Kahn/
+1 NOTE Morris Kahn is a brother-in-law of a grandfather of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I103@ INDI
+1 NAME Samantha /Slate/
+1 NOTE Samantha Slate is a first cousin once removed of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I104@ INDI
+1 NAME Bettie /Levy/
+1 NOTE Bettie Levy is a first cousin once removed of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I105@ INDI
+1 NAME Richard /Levy/
+1 NOTE Richard Levy is the husband of a cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I106@ INDI
+1 NAME Janice /Wortman/
+1 NOTE Janice Wortman is a 2nd cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I107@ INDI
+1 NAME Bobbie /Wortman/
+1 NOTE Bobbie Wortman is a 2nd cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I108@ INDI
+1 NAME Susie /Wortman/
+1 NOTE Susie Wortman is a 2nd cousin of the wife of a grandson of Harry Dickes
+1 SOUR @R1@
+2 PAGE Page 2
+0 @I109@ INDI
+1 NAME Jack /Wortman/
+1 NOTE Jack Wortman is related to Harry Dickes [8 steps]
+1 SOUR @R1@
+2 PAGE Page 2
+1 NOTE The report gives a distance of eight steps without identifying the relationship.
+0 @F1@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 CHIL @I5@
+1 CHIL @I6@
+1 CHIL @I7@
+1 CHIL @I8@
+1 CHIL @I9@
+1 NOTE Only Harry is explicitly identified as the parent of these eight children.
+1 SOUR @R1@
+0 @F2@ FAM
+1 HUSB @I5@
+1 WIFE @I13@
+1 CHIL @I11@
+1 NOTE Co-parents named by the family. No marriage record supplied.
+1 SOUR @R2@
+0 @F3@ FAM
+1 HUSB @I11@
+1 WIFE @I21@
+1 CHIL @I20@
+1 NOTE Co-parents named by the family. No marriage record supplied.
+1 SOUR @R2@
+0 @F4@ FAM
+1 HUSB @I35@
+1 WIFE @I36@
+1 CHIL @I21@
+1 NOTE Co-parents named by the family. No marriage record supplied.
+1 SOUR @R2@
+0 @F5@ FAM
+1 HUSB @I20@
+1 WIFE @I33@
+1 CHIL @I30@
+1 CHIL @I31@
+1 CHIL @I32@
+1 NOTE Spouse relationship reported. No marriage date supplied.
+1 SOUR @R2@
+0 @F6@ FAM
+1 HUSB @I46@
+1 WIFE @I49@
+1 CHIL @I33@
+1 NOTE Co-parents named by the family. No marriage record supplied.
+1 SOUR @R2@
+0 @F7@ FAM
+1 HUSB @I52@
+1 WIFE @I53@
+1 CHIL @I35@
+1 NOTE Co-parents named by the family. No marriage record supplied.
+1 SOUR @R2@
+0 @F8@ FAM
+1 HUSB @I55@
+1 WIFE @I56@
+1 CHIL @I36@
+1 NOTE Co-parents named by the family. No marriage record supplied.
+1 SOUR @R2@
+0 @F9@ FAM
+1 HUSB @I1@
+1 WIFE @I10@
+1 NOTE Spouse relationship reported. No marriage date supplied.
+1 SOUR @R1@
+0 @R1@ SOUR
+1 TITL My Heritage, Relationships of Harry Dickes, pages 1 and 2
+1 NOTE Names and kinship descriptions follow the family report. Bracketed names are indexed as alternate surnames.
+0 @R2@ SOUR
+1 TITL Family confirmations for Rob Dicks
+1 NOTE Relationships supplied by the family. No vital dates or residences were provided.
+0 TRLR
